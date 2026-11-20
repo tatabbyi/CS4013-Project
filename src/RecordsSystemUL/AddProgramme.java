@@ -1,6 +1,8 @@
 package RecordsSystemUL;
 
-public class AddProgramme {
+public class AddProgramme
+{
+    private ArrayList<Programme> programme;
     public String name;
     public double lenght;
     public String modules;
@@ -24,4 +26,8 @@ public class AddProgramme {
         department = newDepartment;
         requirements = newRequirements;
     }
+    public ArrayList<Programme> getProgrammeInfo(Programme p){
+        ArrayLIst<Programme> result = new ArrayList<Programme>();
+        
+
 }
