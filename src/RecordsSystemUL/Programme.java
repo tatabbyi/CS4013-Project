@@ -2,7 +2,7 @@ package RecordsSystemUL;
 
 public class Programme {
     private String name;
-    private int lenght;
+    private int length;
     private String modules; //compliacted needs to come from Modules getModules(), not sure how this will store
     private int intake;
     private double coOp; //thinking 1 = none 2 = 2nd yr 3 = 3rd tear
@@ -11,10 +11,10 @@ public class Programme {
     private String department;
     private String requirements; //just prerequisites,  module have to figure out how to make like multiple requirements
 
-    public Programme(String newName, int newLenght, String newModules, int newIntake, double newCoOp, double newLevel, String newType, String newDepartment, String newRequirements)
+    public Programme(String newName, int newLength, String newModules, int newIntake, double newCoOp, double newLevel, String newType, String newDepartment, String newRequirements)
     {
         name = newName;
-        lenght = newLenght;
+        length = newLength;
         modules = newModules;
         intake = newIntake;
         coOp = newCoOp;
@@ -28,9 +28,9 @@ public class Programme {
     {
         return name;
     }
-    public int getLenght()
+    public int getLength()
     {
-        return lenght;
+        return length;
     }
     public String getModules()
     {
@@ -63,7 +63,7 @@ public class Programme {
     @Override
     public String toString()
     {
-        return name + "," + lenght  + "," + modules + "," + intake + "," + coOp + "," + level + "," + type + "," + department + "," +  requirements ;
+        return name + "," + length  + "," + modules + "," + intake + "," + coOp + "," + level + "," + type + "," + department + "," +  requirements ;
     } 
     //edit function view ect methods
 }
