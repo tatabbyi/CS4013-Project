@@ -30,50 +30,51 @@ public class QCACalculation {
     {
         credits =  credits + moduleCredits;
     }
-    return aH = credit * factor;
+    return aH = credits * factor;
     }
-   public double getQPV()
-   { //need to put in grade somehow
-    if(grade == A1){
+   public double getQPV(String newGrade)
+   { 
+    grade = newGrade;
+    if(grade.equals("A1")){
         qPV = 4.00;
     }
-    if else(grade == A2)
+    else if(grade.equals("A2"))
     {
         qPV = 3.60;
     }
-    if else(grade == B1)
+    else if(grade.equals("B1"))
     {
         qPV = 3.20;
     }
-    if else(grade == B2)
+    else if(grade.equals("B2"))
     {
         qPV = 3.00;
     }
-    if else(grade == B3)
+    else if(grade.equals("B3"))
     {
         qPV = 2.80;
     }
-    if else(grade == C1)
+    else if(grade.equals("C1"))
     {
         qPV = 2.60;
     }
-    if else(grade == C2)
+    else if(grade.equals("C2"))
     {
         qPV = 2.40;
     }
-    if else(grade == C3)
+    else if(grade.equals("C3"))
     {
         qPV = 2.00;
     }
-    if else(grade == D1)
+    else if(grade.equals("D1"))
     {
         qPV = 1.60;
     }
-    if else(grade == D2)
+    else if(grade.equals("D2"))
     {
-        qPV = 1.60;
+        qPV = 1.20;
     }
-    else(grade == F)
+    else
     {
         qPV = 0.00;
     }
@@ -92,6 +93,7 @@ public class QCACalculation {
     public double getNQH()
     {
         //for each module taken + factor to overallFactor * factor
+        return nQH;
     }
     public double getCredits()
     {
