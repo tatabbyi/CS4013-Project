@@ -12,11 +12,21 @@ public class AddStudents {
         
         String filename = "src/Data/data.csv"; //location of the file
 
-        public void addStudents() throws FileNotFoundException{
+        public void readData(String filename) throws FileNotFoundException{// this is reading student data from csv and adding it to the array list
 
+        Scanner input = new Scanner(new File(filename));
+
+     
+        while(input.hasNextLine()){
+            String line = input.nextLine();
+            String[] parts = line.split(",");
+
+            Students s = new Students(parts[0],parts[1],parts[2],parts[3],programme);
+
+    public void addStudents(){ 
+        
         Scanner input = new Scanner(System.in);
-
-
+        
         System.out.println("Enter your First Name:"); 
         String firstName = input.nextLine(); //this will take in inputs for the csv file
 
@@ -35,6 +45,8 @@ public class AddStudents {
         programmes.readData("src/Data/data.csv");
         
         Programme programme = programmes.findProgramme(programmes);
+
+    }
     
 
 
