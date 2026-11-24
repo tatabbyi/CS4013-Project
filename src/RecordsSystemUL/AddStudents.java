@@ -15,6 +15,8 @@ public class AddStudents {
         public void readData(String filename) throws FileNotFoundException{// this is reading student data from csv and adding it to the array list
 
         Scanner input = new Scanner(new File(filename));
+        AddProgramme programme = new AddProgramme();
+        programme.readData("src/Data/data.csv");
 
      
         while(input.hasNextLine()){
@@ -23,10 +25,16 @@ public class AddStudents {
 
             Students s = new Students(parts[0],parts[1],parts[2],parts[3],programme);
 
+            students.add(s);
+        }
+
+        input.close();
+
+
     public void addStudents(){ 
         
         Scanner input = new Scanner(System.in);
-        
+
         System.out.println("Enter your First Name:"); 
         String firstName = input.nextLine(); //this will take in inputs for the csv file
 
