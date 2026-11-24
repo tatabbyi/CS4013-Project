@@ -22,10 +22,10 @@ public class AddProgramme{
     }
 
     //finding a programme for explain student registering 
-    public Programme findProgramme(String name) {
+    public Programme findProgramme(AddProgramme programme2) {
         for(Programme p: programme)
         {
-            if(p.getName().equals(name))
+            if(p.getName().equals(programme2))
             {
                 return p;
             }
