@@ -1,8 +1,8 @@
 package RecordsSystemUL;
-import java.util.Scanner;
+import java.util.Scanner; //This will help to get inputs from the data.csv file
 
 
-public class Students {
+public class Students { //creating a class that will be used for later
     public static void main(String[]args){
         Scanner ulObj = new Scanner(System.in);
 
