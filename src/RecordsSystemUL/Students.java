@@ -8,13 +8,15 @@ public class Students { //creating a class that will be used for later
     private String surName;
     private String dob;
     private String address;
+    private Programme programme; //attempting to use the file programmes classes
 
-    public Students(String firstName,String surName, String dob, String address){
+    public Students(String firstName,String surName, String dob, String address,Programme programme){
         
         this.firstName = firstName;
         this.surName = surName;
         this.dob = dob;
         this.address = address;
+        this.programme = programme; //calling the method programme
 
 
     }
@@ -31,8 +33,11 @@ public class Students { //creating a class that will be used for later
     public String getAddress(){
         return address;
     }
+    public Programme getProgramme(){
+        return programme;
+    }
 
-    @Override 
+    @Override // this replaces default version of this method with the one i have created
     public String toString(){
         return firstName + "," + surName + ","+ dob + "," + address;
     }
