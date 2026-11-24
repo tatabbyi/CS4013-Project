@@ -1,22 +1,20 @@
 package RecordsSystemUL;
-import java.io.File;
-import java.io.FileNotFoundException;
-import java.util.Scanner; //This will help to get inputs from the data.csv file
+
 
 
 public class Students { //creating a class that will be used for later
-    public static void main(String[]args){
-        Scanner ulObj = new Scanner(System.in);
+    
+    private String firstName; //storing the information about to be given in this variable
+    private String surName;
+    private String dob;
+    private String address;
 
-        System.out.println("Enter your First Name:"); 
-        String firstName = ulObj.nextLine();
+    public Student(String firstName,String surName, String dob, String address){
+        
+        this.firstName = firstName;
+        this.surName = surName;
+        this.dob = dob;
+        this.address = address;
 
-        System.out.println("Enter your Surname:"); 
-        String surName = ulObj.nextLine();
-
-        System.out.println("Enter your Date of Birth:"); 
-        int dOB = ulObj.nextInt();
-        System.out.println("Enter your Address:"); 
-        String address = ulObj.nextLine();
     }
 }   
