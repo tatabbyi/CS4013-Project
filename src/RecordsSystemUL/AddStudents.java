@@ -31,12 +31,13 @@ public class AddStudents {
         input.close();
 
 
-    public void addStudents(){ 
+    public void addStudents()throws IOException { 
         
         Scanner input = new Scanner(System.in);
+        //collecting student information
 
         System.out.println("Enter your First Name:"); 
-        String firstName = input.nextLine(); //this will take in inputs for the csv file
+        String firstName = input.nextLine(); 
 
         System.out.println("Enter your Surname:"); 
         String surName = input.nextLine();
@@ -52,7 +53,14 @@ public class AddStudents {
         AddProgramme programmes = new AddProgramme(); //this will load available programme info from the csv file
         programmes.readData("src/Data/data.csv");
         
-        Programme programme = programmes.findProgramme(programmes);
+        Programme programme = programmes.findProgramme(programmeNames); //programme exists?
+
+        if (programme == null){
+            System.out.println("Programme not found"); //error msg if programme isnt found
+        }
+        Students student = new Students(firstName, surName, dob, address, programme); //creating new student object
+
+        
 
     }
     
