@@ -60,18 +60,16 @@ public class AddStudents {
         }
         Students student = new Students(firstName, surName, dob, address, programme); //creating new student object
 
-        
+        FileWriter writer = new FileWriter(filename,true); //opening the csv file for appending
 
-    }
+        writer.write(firstName + "," + surName + ","+ dob + "," + address + "," + programmeName + "\n");
+
+        writer.close(); 
+
+        System.out.println("Student added successfully");
     
 
-
-
-
-
-
-    
-
+        }
     }
     
 }
