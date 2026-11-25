@@ -2,6 +2,7 @@ package RecordsSystemUL;
 
 import java.io.File;
 import java.io.FileNotFoundException;
+import java.io.IOException; //input output execution
 import java.util.ArrayList;
 import java.util.Scanner;
 
@@ -18,10 +19,14 @@ public class AddStudents {
         AddProgramme programme = new AddProgramme();
         programme.readData("src/Data/data.csv");
 
+        
+
      
-        while(input.hasNextLine()){
+        while(input.hasNextLine()){ //these lines of code will read one csv file one row at a time
             String line = input.nextLine();
             String[] parts = line.split(",");
+
+            Programme programme = programmes.findProgramme([parts[4]]);
 
             Students s = new Students(parts[0],parts[1],parts[2],parts[3],programme);
 
@@ -29,9 +34,10 @@ public class AddStudents {
         }
 
         input.close();
+    }
 
 
-    public void addStudents()throws IOException { 
+    public void addStudents() throws IOException { 
         
         Scanner input = new Scanner(System.in);
         //collecting student information
