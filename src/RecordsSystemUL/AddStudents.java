@@ -2,6 +2,7 @@ package RecordsSystemUL;
 
 import java.io.File;
 import java.io.FileNotFoundException;
+import java.io.FileWriter;
 import java.io.IOException; //input output execution
 import java.util.ArrayList;
 import java.util.Scanner;
@@ -26,7 +27,7 @@ public class AddStudents {
             String line = input.nextLine();
             String[] parts = line.split(",");
 
-            Programme programme = programmes.findProgramme([parts[4]]);
+            Programme programme = programmes.findProgramme(parts[4]);
 
             Students s = new Students(parts[0],parts[1],parts[2],parts[3],programme);
 
