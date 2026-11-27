@@ -19,7 +19,7 @@ public class AddStudents {
         Scanner input = new Scanner(new File(filename));
 
         AddProgramme programme = new AddProgramme(); //loading programme information
-        programme.readData("src/Data/data.csv");
+        programme.readData();
 
         AddModule module = new AddModule();
         module.readData("src/Data/data.csv");

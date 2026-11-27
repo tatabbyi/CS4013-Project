@@ -9,7 +9,7 @@ public class Programme {
     private double level;
     private String type; //full time part time?
     private String department;
-    private String requirements; //just prerequisites,  module have to figure out how to make like multiple requirements
+    private String  requirements; //just prerequisites,  module have to figure out how to make like multiple requirements
 
     public Programme(String newName, int newLength, String newModules, int newIntake, double newCoOp, double newLevel, String newType, String newDepartment, String newRequirements)
     {
@@ -58,7 +58,16 @@ public class Programme {
     }
     public String getRequirements()
     {
-        return requirements;
+        return  requirements;
+    }
+
+    public void setIntake(int newIntake)
+    {
+        intake = newIntake;
+    }
+    public void setRequirements(String newRequirements)
+    {
+        requirements = newRequirements;
     }
     @Override
     public String toString()

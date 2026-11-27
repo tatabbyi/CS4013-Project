@@ -25,7 +25,7 @@ public class RecordMenu
             if(command.equals("P"))
             { //later add functionality, like view edit delete back this is just for learning how to respond and call
                System.out.println("Programme name; ");
-               String name = in.nextLine();
+               String name = in.nextLine();// this everytime you want user input
 
                Programme p = programme.findProgramme(name); //pass name into method
                if ( p == null)
@@ -33,7 +33,25 @@ public class RecordMenu
                     System.out.println("No programme with that name");
                } else
                {
-                    System.out.println(p.getName()); //prints programme name only if found
+                    System.out.println(p); //prints programme only if name found
+                    System.out.println("E)dit");
+                    command = in.nextLine().toUpperCase();
+                    if(command.equals("E"))
+                    {
+                        System.out.println("I)ntake, R)equirements");
+                        command = in.nextLine().toUpperCase();
+                        if(command.equals("I"))
+                        {
+                            System.out.println("Enter: ");
+                            int newIntake = Integer.parseInt(in.nextLine());
+                            p.setIntake(newIntake);
+                        } else if(command.equals("R"))
+                        {
+                            System.out.println("Enter: ");
+                            String newRequirement = in.nextLine();
+                            p.setRequirements(newRequirement);
+                        }
+                    }
                }
             } 
             else if (command.equals("E")) // when more is false run() ends , program closes            

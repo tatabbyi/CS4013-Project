@@ -7,7 +7,7 @@ import java.util.Scanner;
 //currently this just gets programmes from csv
 public class AddProgramme{
     private ArrayList<Programme> programme = new ArrayList<>(); //create arraylist to hold programmes
-    private String filename = "src/Data/data.csv";
+    private String filename = "src/Data/programme.csv";
     //adding to array list , go through csv file to make programme
     public void readData() throws FileNotFoundException {
         Scanner input = new Scanner(new File(filename));
