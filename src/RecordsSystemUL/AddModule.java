@@ -1,7 +1,71 @@
 package RecordsSystemUL;
+import java.io.File;
+import java.io.FileNotFoundException;
 import java.util.ArrayList;
-
+import java.util.Scanner;
+import java.io.PrintWriter;
 public class AddModule {
     private ArrayList<Module> module = new ArrayList<>(); //create arraylist to hold modules
     private String filename = "src/Data/data.csv";
-}
+    //code,name,credits,length,department,repeatOption,linkInOption,prerequisites
+    //prerequisites are split with ; e.g. CS4013;CS4141
+
+    //adding to array list , go through csv file to make each module
+    public void readData(String filename) throws FileNotFoundException {
+        Scanner input = new Scanner(new File(filename));
+        while (input.hasNextLine())
+        {
+            String line = input.nextLine();
+            if (line.trim().isEmpty()) //skip blank lines
+            {
+                continue;
+            }
+            String[] parts = line.split(",");
+            Module m = new Module(parts[0], parts[1], Integer.parseInt(parts[2]), Integer.parseInt(parts[3]),
+                    parts[4], Boolean.parseBoolean(parts[5]), Boolean.parseBoolean(parts[6]));
+            if (parts.length > 7) //this module has prerequisites
+            {
+                String[] prereqs = parts[7].split(";");
+                for (String p : prereqs)
+                {
+                    m.addPrerequisite(p.trim());
+                }
+            }
+            addModule(m);
+        }
+        input.close();
+    }
+    //finding a module by its code e.g. "CS4013" (null if not found)
+    public Module findModule(String code) {
+        for (Module m : modules)
+        {
+            if (m.getCode().equalsIgnoreCase(code))
+            {
+                return m;
+            }
+        }
+        return null;
+    }
+    //write every module back to the csv, one line each
+    public void saveMethod(String filename) throws FileNotFoundException
+    {
+        PrintWriter output = new PrintWriter(new File(filename)); //open file to write to
+        for (Module m : modules) //each item
+        {
+            output.println(m.toCsv()); //written as one line, in the same format readData reads
+        }
+        output.close(); //close so it saves
+    }
+    //same as above but uses the default file
+    public void readData() throws FileNotFoundException {
+        readData(filename);
+    }
+    //add one module, but not if that code is already there
+    public void addModule(Module m) {
+        for (Module existing : module) {
+            if (existing.getCode().equals(m.getCode())) {
+                return; // Module with this code already exists
+            }
+        }
+        module.add(m);
+    }
