@@ -17,8 +17,12 @@ public class AddStudents {
         public void readData(String filename) throws FileNotFoundException{// this is reading student data from csv and adding it to the array list
 
         Scanner input = new Scanner(new File(filename));
-        AddProgramme programme = new AddProgramme();
+
+        AddProgramme programme = new AddProgramme(); //loading programme information
         programme.readData("src/Data/data.csv");
+
+        AddModule module = new AddModule();
+        module.readData("src/Data/data.csv");
 
         
 
@@ -27,9 +31,14 @@ public class AddStudents {
             String line = input.nextLine();
             String[] parts = line.split(",");
 
-            Programme programme2 = programme.findProgramme(parts[4]);
+            if(parts.length <6){
+                continue;
+            }
 
-            Students s = new Students(parts[0],parts[1],parts[2],parts[3],programme2);
+            Programme programme2 = programme.findProgramme(parts[4]);
+            Module module2 = module.findModule(parts[5]);
+
+            Students s = new Students(parts[0],parts[1],parts[2],parts[3],programme2,module2);
 
             students.add(s);
         }
@@ -57,8 +66,15 @@ public class AddStudents {
 
         System.out.println("Enter your programme choices");
         String programmeNames = input.nextLine();
+
+        System.out.println("Enter your Module:");
+        String moduleName = input.nextLine();
+
         AddProgramme programmes = new AddProgramme(); //this will load available programme info from the csv file
         programmes.readData("src/Data/data.csv");
+
+        AddModule module = new AddModule();
+        module.readData("src/Data/data.csv");
         
         Programme programme = programmes.findProgramme(programmeNames); //programme exists?
 
@@ -66,7 +82,12 @@ public class AddStudents {
             System.out.println("Programme not found");
             return;  //error msg if programme isnt found
         }
-        Students student = new Students(firstName, surName, dob, address, programme); //creating new student object
+
+        if(module == null){
+            System.out.println("Module not found");
+        }
+
+        Students student = new Students(firstName, surName, dob, address, programme,module); //creating new student object
 
         FileWriter writer = new FileWriter(filename,true); //opening the csv file for appending
 
