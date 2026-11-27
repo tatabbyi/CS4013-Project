@@ -27,9 +27,9 @@ public class AddStudents {
             String line = input.nextLine();
             String[] parts = line.split(",");
 
-            Programme programme = programmes.findProgramme(parts[4]);
+            Programme programme2 = programme.findProgramme(parts[4]);
 
-            Students s = new Students(parts[0],parts[1],parts[2],parts[3],programme);
+            Students s = new Students(parts[0],parts[1],parts[2],parts[3],programme2);
 
             students.add(s);
         }
@@ -63,13 +63,14 @@ public class AddStudents {
         Programme programme = programmes.findProgramme(programmeNames); //programme exists?
 
         if (programme == null){
-            System.out.println("Programme not found"); //error msg if programme isnt found
+            System.out.println("Programme not found");
+            return;  //error msg if programme isnt found
         }
         Students student = new Students(firstName, surName, dob, address, programme); //creating new student object
 
         FileWriter writer = new FileWriter(filename,true); //opening the csv file for appending
 
-        writer.write(firstName + "," + surName + ","+ dob + "," + address + "," + programmeName + "\n");
+        writer.write(firstName + "," + surName + ","+ dob + "," + address + "," + programme.getName() + "\n");
 
         writer.close(); 
 
@@ -79,4 +80,4 @@ public class AddStudents {
         }
     }
     
-}
+
