@@ -47,9 +47,9 @@ public class AddStudents {
     }
 
 
-    public void addStudents() throws IOException { 
+    public void addStudents(Scanner input, Addprogramme programmes, AddModule modules) throws IOException { 
         
-        Scanner input = new Scanner(System.in);
+        
         //collecting student information
 
         System.out.println("Enter your First Name:"); 
@@ -70,11 +70,6 @@ public class AddStudents {
         System.out.println("Enter your Module:");
         String moduleName = input.nextLine();
 
-        AddProgramme programmes = new AddProgramme(); //this will load available programme info from the csv file
-        programmes.readData("src/Data/data.csv");
-
-        AddModule module = new AddModule();
-        module.readData("src/Data/data.csv");
         
         Programme programme = programmes.findProgramme(programmeNames); //programme exists?
 
@@ -82,6 +77,8 @@ public class AddStudents {
             System.out.println("Programme not found");
             return;  //error msg if programme isnt found
         }
+
+        Module module = modules.findModule(moduleName);
 
         if(module == null){
             System.out.println("Module not found");
