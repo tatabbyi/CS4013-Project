@@ -34,7 +34,7 @@ public class LetterGrade {
         }
         return new LetterGrade("F"); //never reached keeps compiler happy
     }
-
+    //zero based index of the letter in the LETTERS array, -1 if not found
     private static int findIndex(String letter) {
         for (int i = 0; i < LETTERS.length; i++) {
             if (LETTERS[i].equals(letter)) {
@@ -43,3 +43,43 @@ public class LetterGrade {
         }
         return -1; //not found
     }
+
+    //get the qpv for this grade
+    public double getQpv() {
+        return qpv;
+    }
+
+    public boolean hasQpv() {
+        return true; //all letter grades have a qpv
+    }
+
+    @Override 
+    public boolean awardsCredits() {
+        return qpv >= 1.60; //A1 down to D1
+    }
+
+    @Override
+    public boolean hasQPV() {
+        return true; //all letter grades have a qpv
+    }
+
+    @Override
+    public boolean isDeficient() {
+        return code.equals("F") || code.equals("NG"); 
+    }
+
+    //extra helper
+    public boolean isPass() {
+        return qpv >= 2.00; //D1 and above are passing
+    
+    }
+
+    public boolean iscompensatingFail() {
+        return code.equals("D1");
+    }
+
+    @Override
+    public String toString() {
+        return code + "( QPV" + qpv + ")";
+    }
+}
