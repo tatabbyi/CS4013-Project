@@ -54,6 +54,6 @@ public class Students { //creating a class that will be used for later
 
     @Override // this replaces default version of this method with the one i have created
     public String toString(){
-        return firstName + "," + surName + ","+ dob + "," + address + "," + programme.getName() + ","+ module.getName();
+        return firstName + "," + surName + ","+ dob + "," + address + ","+ phone + "," + phone + "," + programme.getName() + ","+ module.getModule();
     }
 }   

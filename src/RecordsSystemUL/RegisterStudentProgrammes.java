@@ -2,20 +2,20 @@ package RecordsSystemUL;
 
 public class RegisterStudentProgrammes {
     
-    public boolean registerStudent(Students student, Programme programme){//registering students into a programme
+    public String registerStudent(Students student, Programme programme){//registering students into a programme
 
         if(!programme.meetsRequirement(student)){
-            System.out.println("Student doesn't meet programme requirements");
-            return false;
+            return "Reigstration Failed";
         }
 
         if(programme.getIntake()<=0){ //checking if the programme has remaining places
-            System.out.println("Programme is full.");
-            return false;
+            return "Programme is full at the moment";
         }
-        System.out.println("Student is sucessfully registered to " +programme.getName());
-        return true;
+
+        return "Current Student"; // student has successfully reigstered
 
     }
-
+    public String leaverStudent(Students student){
+        return "Student is withdrawn from this programme";
+    }
 }
