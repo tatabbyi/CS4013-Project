@@ -1,4 +1,5 @@
 package RecordsSystemUL;
+import java.util.ArrayList;
 
 public class QCACalculation {
     /*
@@ -11,92 +12,53 @@ public class QCACalculation {
     Credits: Nominal weight assigned to each module: ECTS credits (European Credit Transfer)
     Residual QCA: A calculation of your potential QCA following annual repeats. See Student Handbook for full details.
     **/
-   private double qCS;
-   private double aH;
-   private double qPV;
-   private double factor;
-   private double creditHrs;
-   private double nQH;
-   private double credits;
+   private ArrayList<ModuleResult> results;
+   private static final double factor = 1.0;
    //private double rQCA; LEAVING OUT FOR NOW
 
-   public double getQCS()
+   public QCACalculation(ArrayList<ModuleResult> newResult)
    {
-    return qCS = qPV * credits * factor;
+        this.results = newResult;
    }
-   public double getAH()
+   public double getOverallQCA()
    {
-    for(int i = 0; i < moduleCount; i++)
-    {
-        credits =  credits + moduleCredits;
-    }
-    return aH = credits * factor;
-    }
-   public double getQPV(String newGrade)
-   { 
-    grade = newGrade;
-    if(grade.equals("A1")){
-        qPV = 4.00;
-    }
-    else if(grade.equals("A2"))
-    {
-        qPV = 3.60;
-    }
-    else if(grade.equals("B1"))
-    {
-        qPV = 3.20;
-    }
-    else if(grade.equals("B2"))
-    {
-        qPV = 3.00;
-    }
-    else if(grade.equals("B3"))
-    {
-        qPV = 2.80;
-    }
-    else if(grade.equals("C1"))
-    {
-        qPV = 2.60;
-    }
-    else if(grade.equals("C2"))
-    {
-        qPV = 2.40;
-    }
-    else if(grade.equals("C3"))
-    {
-        qPV = 2.00;
-    }
-    else if(grade.equals("D1"))
-    {
-        qPV = 1.60;
-    }
-    else if(grade.equals("D2"))
-    {
-        qPV = 1.20;
-    }
-    else
-    {
-        qPV = 0.00;
-    }
-    return qPV;
-    }
-    public double getFactor()
-    {
-        //depends on programe and semester
-        return factor;
-    }
-    public double getCreditHrs()
-    {
-        creditHrs = credits * factor;
-        return creditHrs;
-    }
-    public double getNQH()
-    {
-        //for each module taken + factor to overallFactor * factor
-        return nQH;
-    }
-    public double getCredits()
-    {
-        return credits;//normal module credit 
-    }
+        double qCSTotal = 0;
+        double hrsTotal = 0;
+
+        for(ModuleResult r : results)
+        {
+            if(r.getGrade().hasQPV())
+            {
+                int credits = r.getModule().getCredits();
+                qCSTotal = qCSTotal + r.getQPV() * credits * factor;
+                hrsTotal = hrsTotal + credits * factor;
+            }
+        }
+        if(hrsTotal == 0)
+        {
+            return 0.0;
+        }
+        return (qCSTotal/hrsTotal);
+
+   }
+   public double getSemesterQCA(int year, int semester)
+   {
+        double qCSTotal = 0;
+        double hrsTotal = 0;
+
+        for(ModuleResult r : results)
+        {
+            if(r.getYear() == year && r.getSemester() == semester && r.getGrade().hasQPV())
+            {
+                int credits = r.getModule().getCredits();
+                qCSTotal = qCSTotal + r.getQPV() * credits * factor;
+                hrsTotal = hrsTotal + credits * factor;
+            }
+        }
+        if(hrsTotal == 0)
+        {
+            return 0.0;
+        }
+        return (qCSTotal/hrsTotal);
+   }
 }
