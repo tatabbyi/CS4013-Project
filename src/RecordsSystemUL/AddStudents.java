@@ -47,7 +47,7 @@ public class AddStudents {
     }
 
 
-    public void addStudents(Scanner input, Addprogramme programmes, AddModule modules) throws IOException { 
+    public void addStudents(Scanner input, AddProgramme programmes, AddModule modules) throws IOException { 
         
         
         //collecting student information
@@ -82,13 +82,14 @@ public class AddStudents {
 
         if(module == null){
             System.out.println("Module not found");
+            return;
         }
 
         Students student = new Students(firstName, surName, dob, address, programme,module); //creating new student object
 
         FileWriter writer = new FileWriter(filename,true); //opening the csv file for appending
 
-        writer.write(firstName + "," + surName + ","+ dob + "," + address + "," + programme.getName() + "\n");
+        writer.write(firstName + "," + surName + ","+ dob + "," + address + "," + programme.getName() + "," + module.getName() + "\n");
 
         writer.close(); 
 
