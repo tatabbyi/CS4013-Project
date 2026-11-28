@@ -15,7 +15,14 @@ public class AddProgramme{
         {
             String line = input.nextLine();
             String[] parts =   line.split(",");
-            Programme p = new Programme(parts[0], Integer.parseInt(parts[1]), parts[2], Integer.parseInt(parts[3]), Double.parseDouble(parts[4]), Double.parseDouble(parts[5]), parts[6], parts[7], parts[8]);
+            Programme p ;
+            if(Double.parseDouble(parts[5]) >= 9)
+            {
+                p = new Postgraduate(parts[0], Integer.parseInt(parts[1]), parts[2], Integer.parseInt(parts[3]), Double.parseDouble(parts[4]), Double.parseDouble(parts[5]), parts[6], parts[7], parts[8]);
+            }else
+            {
+                p = new Undergraduate(parts[0], Integer.parseInt(parts[1]), parts[2], Integer.parseInt(parts[3]), Double.parseDouble(parts[4]), Double.parseDouble(parts[5]), parts[6], parts[7], Integer.parseInt(parts[8]));
+            }
             programme.add(p);
         }
         input.close();

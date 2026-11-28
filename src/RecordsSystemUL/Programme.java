@@ -1,6 +1,6 @@
 package RecordsSystemUL;
 
-public class Programme {
+public abstract class Programme {
     private String name;
     private int length;
     private String modules; //compliacted needs to come from Modules getModules(), not sure how this will store
@@ -9,9 +9,8 @@ public class Programme {
     private double level;
     private String type; //full time part time?
     private String department;
-    private String  requirements; //just prerequisites,  module have to figure out how to make like multiple requirements
 
-    public Programme(String newName, int newLength, String newModules, int newIntake, double newCoOp, double newLevel, String newType, String newDepartment, String newRequirements)
+    public Programme(String newName, int newLength, String newModules, int newIntake, double newCoOp, double newLevel, String newType, String newDepartment)
     {
         name = newName;
         length = newLength;
@@ -21,7 +20,6 @@ public class Programme {
         level = newLevel;
         type = newType;
         department = newDepartment;
-        requirements = newRequirements; 
     }
 
     public String getName()
@@ -56,23 +54,21 @@ public class Programme {
     {
         return department;
     }
-    public String getRequirements()
-    {
-        return  requirements;
-    }
 
     public void setIntake(int newIntake)
     {
         intake = newIntake;
     }
-    public void setRequirements(String newRequirements)
-    {
-        requirements = newRequirements;
-    }
+    public abstract void setRequirements(String newRequirements);
+
+    public abstract boolean meetsRequirements(Students s);
+
     @Override
     public String toString()
     {
-        return name + "," + length  + "," + modules + "," + intake + "," + coOp + "," + level + "," + type + "," + department + "," +  requirements ;
+        return name + "," + length  + "," + modules + "," + intake + "," + coOp + "," + level + "," + type + "," + department;
     } 
-    //edit function view ect methods
+
 }
+
+
