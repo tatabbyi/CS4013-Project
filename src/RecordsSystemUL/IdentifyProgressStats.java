@@ -2,6 +2,7 @@ package RecordsSystemUL;
 
 import java.util.ArrayList;
 
+
 public class IdentifyProgressStats {
     public String identifyStatus(ArrayList<ModuleResult>results){ //trying to declare method
 
@@ -11,6 +12,9 @@ public class IdentifyProgressStats {
                 }
                 Module module = result.getModule(); //getting the module linked to result
             }
+
+            return "advancing on"; //if no failed modules are found, students can advanced on.
     }
+    
     
 }
