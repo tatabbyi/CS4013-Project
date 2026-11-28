@@ -23,7 +23,7 @@ public class AddModule {
             String[] parts = line.split(",");
             Module m = new Module(parts[0], parts[1], Integer.parseInt(parts[2]), Integer.parseInt(parts[3]),
                     parts[4], Boolean.parseBoolean(parts[5]), Boolean.parseBoolean(parts[6]));
-            if (parts.length > 7) //this module has prerequisites
+            if (parts.length > 7) //prereqs
             {
                 String[] prereqs = parts[7].split(";");
                 for (String p : prereqs)
