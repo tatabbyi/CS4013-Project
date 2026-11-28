@@ -5,10 +5,10 @@ import java.util.ArrayList;
 import java.util.Scanner;
 import java.io.PrintWriter;
 public class AddModule {
-    private ArrayList<Module> module = new ArrayList<>(); //create arraylist to hold modules
-    private String filename = "src/Data/data.csv";
+    private ArrayList<Module> modules = new ArrayList<>(); //create arraylist to hold modules
+    private String filename = "src/Data/modules.csv";
     //code,name,credits,length,department,repeatOption,linkInOption,prerequisites
-    //prerequisites are split with ; e.g. CS4013;CS4141
+    //prerequisites are split with ;  e.g. CS4013;CS4141
 
     //adding to array list , go through csv file to make each module
     public void readData(String filename) throws FileNotFoundException {
@@ -62,10 +62,11 @@ public class AddModule {
     }
     //add one module, but not if that code is already there
     public void addModule(Module m) {
-        for (Module existing : module) {
+        for (Module existing : modules) {
             if (existing.getCode().equals(m.getCode())) {
                 return; // Module with this code already exists
             }
         }
-        module.add(m);
+        modules.add(m);
     }
+}
