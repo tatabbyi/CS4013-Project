@@ -3,7 +3,6 @@ package RecordsSystemUL;
 public class LetterGrade extends Grade {
     //parallel arrays LETTERS goes with QPVS and NAMES
     private static final String[] LETTERS = {"A1", "A2", "B1", "B2", "B3", "C1", "C2", "C3", "D1", "F", "NG"};
-    private static final double[] QPVS = {4.00, 3.70, 3.30, 3.00, 2.70, 2.30, 2.00, 1.70, 1.60, 0.00, 0.00};
     private static final String[] NAMES = {"Outstanding", "Excellent", "Very Good", "Good", "Competent", "Satisfactory", "Acceptable", "Minimally Acceptable", "Weak (compensating fail)", "Fail", "No Grade"};
     //lowest % needed for each letter
     private static final double[] MIN_MARK = {80, 72, 64, 60, 56, 52, 48, 40, 35, 0};
@@ -14,11 +13,11 @@ public class LetterGrade extends Grade {
     //make a grade from its letter
     public LetterGrade(String letter) {
         super(letter.toUpperCase(), ""); //call Grade's constructor first
-        int index = findIndex(letter);
+        int index = findIndex(code);
         if (index == -1) {
             throw new IllegalArgumentException(letter + " is not a valid UL grade");
         }
-        this.qpv = QPVS[index];
+        this.qpv = findQPV(code);
         this.description = NAMES[index];}
 
     //make a grade from a percentage (grade 67% gives B1)
@@ -34,11 +33,11 @@ public class LetterGrade extends Grade {
         return new LetterGrade("F"); //never reached keeps compiler happy
     }
 
-    public static double findQPV (String letter);
-        double QPV:
+    private static double findQPV (String letter){
+        double QPV;
 
-        if(letter.equals("A1")){
-       QPV = 4.00
+    if(letter.equals("A1")){
+       QPV = 4.00;
     }
     else if(letter.equals("A2"))
     {
@@ -74,6 +73,7 @@ public class LetterGrade extends Grade {
     }
     else
     {
+        QPV = 0.00;
     }
         return QPV;
     }
@@ -89,12 +89,9 @@ public class LetterGrade extends Grade {
     }
 
     //get the qpv for this grade
-    public double getQpv() {
+    @Override 
+    public double getQPV() {
         return qpv;
-    }
-
-    public boolean hasQpv() {
-        return true; //all letter grades have a qpv
     }
 
     @Override 
@@ -118,7 +115,7 @@ public class LetterGrade extends Grade {
     
     }
 
-    public boolean iscompensatingFail() {
+    public boolean isCompensatingFail() {
         return code.equals("D1");
     }
 
