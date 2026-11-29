@@ -37,7 +37,7 @@ public class StudentResults {
 
     //both end up here it makes the result and then adds it to the list
     private ModuleResult recordGrade(Module module, Grade grade, int year, int semester) {
-        ModuleResult result = new ModuleResult(module, grade, year, semester,);
+        ModuleResult result = new ModuleResult(module, grade, year, semester);
         results.add(result);
         return result;
     }
@@ -73,6 +73,7 @@ public class StudentResults {
             if (g.hasQPV() && (best == null || g.getQPV() > best.getGrade().getQPV())) {
             best = r;  //high qpv
         }
+        }
         return best;
     }
 
@@ -98,13 +99,13 @@ public boolean hasPassed(String moduleCode){
 //total credits 
 public int getTotalCredits(){
     int total = 0;
-    ArrayList<String> countedModules = new ArrayList<>();
+    ArrayList<String> counted = new ArrayList<>();
     for (ModuleResult r : results) {
         String moduleCode = r.getModule().getCode();
-        if (!counted.contains(modulecode)){
+        if (!counted.contains(moduleCode)){
             counted.add(moduleCode);
             ModuleResult best = getBestResult(moduleCode);
-            if (best != mull){
+            if (best != null){
                 total += best.getCreditsEarned();
             }
         }
