@@ -34,49 +34,48 @@ public class LetterGrade extends Grade {
         return new LetterGrade("F"); //never reached keeps compiler happy
     }
 
-    public static double findQpv(String letter) {
-        double Qpv;
+    public static double findQPV (String letter);
+        double QPV:
 
         if(letter.equals("A1")){
-        Qpv = 4.00;
+       QPV = 4.00
     }
     else if(letter.equals("A2"))
     {
-        Qpv = 3.60;
+       QPV =3.60;
     }
     else if(letter.equals("B1"))
     {
-        Qpv = 3.20;
+        QPV = 3.20;
     }
     else if(letter.equals("B2"))
     {
-        Qpv = 3.00;
+        QPV = 3.00;
     }
     else if(letter.equals("B3"))
     {
-        Qpv = 2.80;
+        QPV = 2.80;
     }
     else if(letter.equals("C1"))
     {
-        Qpv = 2.60;
+        QPV = 2.60;
     }
     else if(letter.equals("C2"))
     {
-        Qpv = 2.40;
+        QPV = 2.40;
     }
     else if(letter.equals("C3"))
     {
-        Qpv = 2.00;
+        QPV = 2.00;
     }
     else if(letter.equals("D1"))
     {
-        Qpv = 1.60;
+        QPV = 1.60;
     }
     else
     {
-        Qpv = 0.00;
     }
-        return Qpv;
+        return QPV;
     }
 
     //zero based index of the letter in the LETTERS array, -1 if not found
