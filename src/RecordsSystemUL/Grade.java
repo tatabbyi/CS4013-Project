@@ -15,13 +15,15 @@ public class Grade {
     public String getDescription(){return description;}
 
     //asks if module credits are awarded for this grade
-    public boolean awardsCredits(){return false;}
+    public abstract boolean awardsCredits();
 
     //does it have QPV used in QCA calculation
-    public boolean hasQPV(){return false;}
+    public abstract boolean hasQPV();
 
     //quality point value (0.0 if none)
-    public double getQPV(){return 0.0;}
+    public abstract double getQPV();
+
+    public abstract boolean isDeficient():
 
   @Override 
   public String toString() {
