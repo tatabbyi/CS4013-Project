@@ -182,7 +182,12 @@ public class RecordMenu
         }else
         {
             QCACalculation qca = new QCACalculation(getResults(id).getAllResults());
-            System.out.println("Overall QCA: " + qca.getOverallQCA());
+            System.out.printf("Overall QCA: %.2f%n", qca.getOverallQCA());
+            System.out.println("Year: ");
+            int year = Integer.parseInt(in.nextLine());
+            System.out.printf("Year %d QCA: %.2f%n", year, qca.getYearQCA(year));
+            System.out.printf("Sem 1 %d QCA: %.2f%n", year, qca.getSemesterQCA(year, 1));
+            System.out.printf("Sem 2 %d QCA: %.2f%n", year, qca.getSemesterQCA(year, 2));
         }
 
     }  
