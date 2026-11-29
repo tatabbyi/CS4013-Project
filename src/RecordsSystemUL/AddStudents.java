@@ -12,7 +12,7 @@ public class AddStudents {
         
         ArrayList<Students> students = new ArrayList<>(); // creating an arraylist to store students
         
-        String filename = "src/Data/data.csv"; //location of the file
+        String filename = "src/Data/studentfiles.csv"; //location of the file
 
         public void readData(String filename) throws FileNotFoundException{// this is reading student data from csv and adding it to the array list
 
@@ -22,7 +22,7 @@ public class AddStudents {
         programme.readData();
 
         AddModule module = new AddModule();
-        module.readData("src/Data/data.csv");
+        module.readData("src/Data/studentfiles.csv");
 
         
 
