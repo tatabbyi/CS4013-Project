@@ -15,7 +15,7 @@ public class ModuleResult {
         this.grade = grade;
         this.year = year;
         this.semester = semester;
-
+         }
         //getters
         public Module getModule() { return module; }
         public Grade getGrade() { return grade; }
@@ -51,4 +51,4 @@ public class ModuleResult {
     }
 
     }
-}
+
