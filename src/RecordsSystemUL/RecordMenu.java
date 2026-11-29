@@ -1,7 +1,7 @@
 package RecordsSystemUL;
 import java.io.FileNotFoundException;
+import java.util.HashMap;
 import java.util.Scanner;
-import.java.util.HashMap;
 
 public class RecordMenu
 {
@@ -17,7 +17,7 @@ public class RecordMenu
         programme.readData();
         modules = new AddModule();
         modules.readData();
-        reasults = ResultsLoader.load ("src/Data/results.csv",modules);
+        results = ResultsLoader.load ("src/Data/results.csv",modules);
     }
 
     public void run() throws FileNotFoundException // menu then calls run, fileNOutfound.. for saveMethod currently , passes up the warning to main since main throws IOException
@@ -158,5 +158,205 @@ public class RecordMenu
             QCACalculation qca = new QCACalculation(s.getResults());
             System.out.println("Overall QCA: " + qca.getOverallQCA());
         }
-    }       
-}
+    }  
+    //module, record results, Admin Grade
+    //M = view, add or edit modules
+    private void moduleMenu() {
+        System.out.println("V)iew A)dd E)dit");
+        String command = in.nextLine().toUpperCase();
+
+        if (command.equals("V")) //see all modules
+        {
+            for (Module m : modules.getAllModules())
+            {
+                System.out.println(m + "  prerequisites: " + m.getPrerequisites());
+            }
+        }
+        else if (command.equals("A")) //add a new module
+        {
+            try
+            {
+                System.out.println("Module code: ");
+                String code = in.nextLine().toUpperCase();
+                System.out.println("Module name: ");
+                String name = in.nextLine();
+                System.out.println("Credits: ");
+                int credits = Integer.parseInt(in.nextLine());
+                System.out.println("Length (semesters): ");
+                int length = Integer.parseInt(in.nextLine());
+                System.out.println("Department: ");
+                String department = in.nextLine();
+                System.out.println("Can it be repeated? (true/false): ");
+                boolean repeat = Boolean.parseBoolean(in.nextLine());
+
+                Module m = new Module(code, name, credits, length, department, repeat);
+
+                System.out.println("Prerequisites split with ; (leave blank if none): ");
+                String prereqs = in.nextLine();
+                if (!prereqs.isBlank())
+                {
+                    for (String p : prereqs.split(";"))
+                    {
+                        m.addPrerequisite(p.trim().toUpperCase());
+                    }
+                }
+                modules.addModule(m);
+                System.out.println("Added: " + m);
+            }
+            catch (Exception e)
+            {
+                System.out.println("Error adding module: " + e.getMessage());
+            }
+        }
+        else if (command.equals("E"))
+        {
+            System.out.println("Module code: ");
+            Module m = modules.findModule(in.nextLine());
+            if (m == null)
+            {
+                System.out.println("No module with that code");
+            }
+            else
+            {
+                System.out.println(m); //show it before editing
+                System.out.println("N)ame C)redits D)epartment");
+                command = in.nextLine().toUpperCase();
+                try
+                {
+                    if (command.equals("N"))
+                    {
+                        System.out.println("Enter: ");
+                        m.setName(in.nextLine());
+                    }
+                    else if (command.equals("C"))
+                    {
+                        System.out.println("Enter: ");
+                        m.setCredits(Integer.parseInt(in.nextLine()));
+                    }
+                    else if (command.equals("D"))
+                    {
+                        System.out.println("Enter: ");
+                        m.setDepartment(in.nextLine());
+                    }
+                    System.out.println("Now: " + m);
+                }
+                catch (IllegalArgumentException e)
+                {
+                    System.out.println("Not changed: " + e.getMessage());
+                }
+            }
+        }
+    }
+
+    //RR = view all results, or record a new letter grade
+    private void recordResultsMenu() {
+        System.out.println("V)iew R)ecord");
+        String command = in.nextLine().toUpperCase();
+
+        if (command.equals("V")) //see every student's results
+        {
+            if (results.isEmpty())
+            {
+                System.out.println("No results recorded");
+            }
+            for (StudentResults sr : results.values())
+            {
+                System.out.println("Student " + sr.getStudentId());
+                for (ModuleResult r : sr.getAllResults())
+                {
+                    System.out.println("   " + r);
+                }
+                System.out.println("   Total credits: " + sr.getTotalCredits());
+            }
+        }
+        else if (command.equals("R")) //record a grade for one student
+        {
+            try
+            {
+                System.out.println("Student ID: ");
+                String id = in.nextLine().trim();
+                System.out.println("Module code: ");
+                Module m = modules.findModule(in.nextLine());
+                if (m == null)
+                {
+                    System.out.println("No module with that code");
+                }
+                else
+                {
+                    System.out.println("Grade (A1 A2 B1 B2 B3 C1 C2 C3 D1 F NG): ");
+                    String letter = in.nextLine();
+                    System.out.println("Year (e.g. 2025): ");
+                    int year = Integer.parseInt(in.nextLine());
+                    System.out.println("Semester (1 = Autumn, 2 = Spring): ");
+                    int semester = Integer.parseInt(in.nextLine());
+
+                    ModuleResult r = getResults(id).recordResult(m, letter, year, semester);
+                    System.out.println("Recorded: " + r);
+                }
+            }
+            catch (IllegalArgumentException e) //not a number, bad grade or bad semester
+            {
+                System.out.println("Not recorded: " + e.getMessage());
+            }
+        }
+    }
+
+        // A = view admin grades or record new ones
+    private void adminGradeMenu() {
+        System.out.println("V)iew R)ecord");
+        String command = in.nextLine().toUpperCase();
+
+        if (command.equals("V")) //view admin grades
+        {
+            boolean found = false;
+            for (StudentResults sr : results.values()) {
+                for (ModuleResult mr : sr.getAllResults()) {
+                    if (mr.getGrade() instanceof AdminGrade) {
+                        System.out.println(mr);
+                        found = true;
+                    }
+                }
+            }
+            if (!found) {
+                System.out.println("No admin grades recorded.");
+            }
+        }
+        else if (command.equals("R")) //record admin grade
+        {
+            try
+            {
+                System.out.println("Student ID: ");
+                String ID = in.nextLine();
+                System.out.println("Module code: ");
+                Module module = modules.findModule(in.nextLine());
+                if (module == null) {
+                    System.out.println("No module with that code");
+                }
+                else {
+                    System.out.println("Admin grade code (EX, R, RE, X, Y, W, I): ");
+                    String code = in.nextLine();
+                    System.out.println("Year (e.g. 2025): ");
+                    int year = Integer.parseInt(in.nextLine());
+                    System.out.println("Semester (1 = Autumn, 2 = Spring): ");
+                    int semester = Integer.parseInt(in.nextLine());
+
+                    ModuleResult result = getResults(ID).recordAdminGrade(module, code, year, semester);
+                    System.out.println("Recorded: " + result);
+                }
+            }
+            catch (IllegalArgumentException e) {
+                System.out.println("Not recorded: " + e.getMessage());
+            }
+        }
+    }
+
+    //gets a student's results, or makes an empty set if they have none yet
+    private StudentResults getResults(String id) {
+        StudentResults sr = results.get(id);
+        if (sr == null) {
+            sr = new StudentResults(id);
+            results.put(id, sr);
+        }
+        return sr;
+    }
+} 
