@@ -162,7 +162,7 @@ public class RecordMenu
             System.out.println("No student with that ID");
         }else
         {
-            GenerateTranscript t = new GenerateTranscript(s, s.getResults());
+            GenerateTranscript t = new GenerateTranscript(s, getResults(id).getAllResults());
             t.print();
         }
     }
@@ -181,7 +181,7 @@ public class RecordMenu
             System.out.println("No student with that ID");
         }else
         {
-            QCACalculation qca = new QCACalculation(s.getResults());
+            QCACalculation qca = new QCACalculation(getResults(id).getAllResults());
             System.out.println("Overall QCA: " + qca.getOverallQCA());
         }
 
