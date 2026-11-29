@@ -1,17 +1,23 @@
 package RecordsSystemUL;
 import java.io.FileNotFoundException;
 import java.util.Scanner;
+import.java.util.HashMap;
 
 public class RecordMenu
 {
     private Scanner in;
     private AddProgramme programme;
+    private AddModule modules;
+    private HashMap<String, StudentResults> results;
 
     public RecordMenu() throws FileNotFoundException //main creates menu , filenotfound for readData
     {
         in = new Scanner(System.in); //read keyboard
         programme = new AddProgramme(); //create addprogramme object in menu
         programme.readData();
+        modules = new AddModule();
+        modules.readData();
+        reasults = ResultsLoader.load ("src/Data/results.csv",modules);
     }
 
     public void run() throws FileNotFoundException // menu then calls run, fileNOutfound.. for saveMethod currently , passes up the warning to main since main throws IOException
@@ -26,7 +32,17 @@ public class RecordMenu
             if(command.equals("P"))
             {
                 programmeMenu();
-            }else if(command.equals("T"))
+            }
+            else if (command.equals ("M")){
+                moduleMenu();
+
+            }else if(command.equals ("RR")){
+                recordResultsMenu();
+
+            }else if (command.equals ("A")){
+                adminGradeMenu();
+            }
+            else if(command.equals("T"))
             {
                 transcriptMenu();
             }else if(command.equals("Q"))
@@ -35,6 +51,7 @@ public class RecordMenu
             }else if(command.equals("E"))
             {
                 programme.saveMethod();
+                modules.saveMethod();
                 more = false;
             }
         }
