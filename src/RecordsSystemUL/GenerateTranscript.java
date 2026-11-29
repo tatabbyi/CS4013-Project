@@ -37,13 +37,13 @@ public class GenerateTranscript
         int lastYear = firstYear;
         for(ModuleResult r : results)
         {
-            if(results.getYear() < firstYear)
+            if(r.getYear() < firstYear)
             {
                 firstYear = r.getYear();
             }
-            if(results.getYear() > lastYear)
+            if(r.getYear() > lastYear)
             {
-                lastYear = results.getYear();
+                lastYear = r.getYear();
             } 
         }
         //go through year by year
@@ -51,21 +51,21 @@ public class GenerateTranscript
         {
             for(int sem = 1; sem <= 2; sem++)
             {
-                System.out.println();
-                System.out.println("Year" + year);
-
-                //print only years results
                 if(qca.getSemesterAH(year, sem) > 0)
                 {
-                    if(sem.getYear() == sem)
+                System.out.println();
+                System.out.println("Year: " + year + " Semester: " + sem);
+                for(ModuleResult r : results)
+                {
+                    if(r.getYear() == year && r.getSemester() == sem)
                     {
-                        System.out.println("Year: " + year + "Module code: " + r.getModule().getCode() + "Grade: " + r.getGrade() + "   Module credits: " + r.getModule().getCredits());
+                        System.out.println("Module code: " + r.getModule().getCode() + " Grade: " + r.getGrade() + " Module credits: " + r.getModule().getCredits());
                     }
                 }
-
-                System.out.println("AH: " + qca.getSemesterAH(year, sem) + "Credit hours: " + qca.getSemesterCreditHrs(year, sem) + "Factor: " + qca.getFactor + "QCS: " + qca.getSemesterQCS(year, sem) + "Semester QCA: " + qca.getSemesterQCA(year, sem));
+                System.out.println("AH: " + qca.getSemesterAH(year, sem) + " Credit hours: " + qca.getSemesterCreditHrs(year, sem) + " Factor: " + qca.getFactor() + " QCS: " + qca.getSemesterQCS(year, sem) + " Semester QCA: " + qca.getSemesterQCA(year, sem));
             }
         }
+    }
     System.out.println();
     System.out.println("Overall QCA: " + qca.getOverallQCA());
     } 
