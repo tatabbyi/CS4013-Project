@@ -1,6 +1,6 @@
 package RecordsSystemUL;
 
-
+import java.util.ArrayList;
 
 public class Students { //creating a class that will be used for later
     
@@ -12,8 +12,15 @@ public class Students { //creating a class that will be used for later
     private String id;
     private Programme programme; //attempting to use the file programmes classes
     private Module module; 
+    private String status;
+    private int points;
+    private String previousDegree;
 
-    public Students(String firstName,String surName, String dob, String address,String phone,String id,Programme programme, Module module){
+    private ArrayList<ModuleResult> results;
+
+
+
+    public Students(String firstName,String surName, String dob, String address,String phone,String id,String status, int points, String previousDegree,Programme programme, Module module){
         
         this.firstName = firstName;
         this.surName = surName;
@@ -21,8 +28,13 @@ public class Students { //creating a class that will be used for later
         this.address = address;
         this.phone = phone;
         this.id = id;
+        this.status = status;
+        this.points = points;
+        this.previousDegree = previousDegree;
+
         this.programme = programme; //calling the method programme
         this.module = module;
+        
 
 
     }
@@ -45,15 +57,26 @@ public class Students { //creating a class that will be used for later
     public String getID(){
         return id;
     }
+     public String getStatus(){
+        return status;
+    }
+    public int getPoints(){
+        return points;
+    }
+    public String getPreviousDegree(){
+        return previousDegree;
+    }
+
     public Programme getProgramme(){
         return programme;
     }
     public Module getModule(){
         return module;
     }
+   
 
     @Override // this replaces default version of this method with the one i have created
     public String toString(){
-        return firstName + "," + surName + ","+ dob + "," + address + ","+ phone + "," + phone + "," + programme.getName() + ","+ module.getModule();
+        return firstName + "," + surName + ","+ dob + "," + address + ","+ phone + "," +  id + "," + status + "," + points + "," + previousDegree+ "," + programme.getName() + ","+ module.getModule();
     }
 }   

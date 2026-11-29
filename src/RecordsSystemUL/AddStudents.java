@@ -31,14 +31,14 @@ public class AddStudents {
             String line = input.nextLine();
             String[] parts = line.split(",");
 
-            if(parts.length <8){
+            if(parts.length <11){
                 continue;
             }
 
             Programme programme2 = programme.findProgramme(parts[4]);
             Module module2 = module.findModule(parts[5]);
 
-            Students s = new Students(parts[0],parts[1],parts[2],parts[3],parts [4],parts[5],programme2,module2);
+            Students s = new Students(parts[0],parts[1],parts[2],parts[3],parts [4],parts[5],parts[6],Integer.parseInt(parts[7]),parts[8],programme2,module2); //integer parse is for the points 
 
             students.add(s);
         }
@@ -76,6 +76,11 @@ public class AddStudents {
         System.out.println("Enter your Module:");
         String moduleName = input.nextLine();
 
+        System.out.println("Any previous degrees?:");
+        String previousDegree = input.nextLine();
+
+        
+
         
         Programme programme = programmes.findProgramme(programmeNames); //programme exists?
 
@@ -91,7 +96,7 @@ public class AddStudents {
             return;
         }
 
-        Students student = new Students(firstName, surName, dob, address,phone,id ,programme, module); //creating new student object
+        Students student = new Students(firstName, surName, dob, address,phone,id ,status,points,previousDegree,programme,module); //creating new student object
 
         FileWriter writer = new FileWriter(filename,true); //opening the csv file for appending
 

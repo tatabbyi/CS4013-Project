@@ -1,5 +1,8 @@
 package RecordsSystemUL;
 
+import java.io.FileWriter;
+import java.io.IOException;
+
 public class RegisterStudentProgrammes {
     
     public String registerStudent(Students student, Programme programme){//registering students into a programme
