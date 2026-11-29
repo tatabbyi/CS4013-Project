@@ -47,8 +47,8 @@ public class ModuleResult {
     public String toString() {
         String term = (semester == 1) ? "Autumn" : "Spring";
         String result = grade.awardsCredits() ? "PASS" : "FAIL";
-        return module.getCode() + "  " + term + " " + year + "  " + grade + " (QPV " + String.format("%.2f", getQPV()) + ")" + "  " + result + "  credits earned: " + getCreditsEarned();
+        return module.getCode() + "  " + term + " " + year + "  " + grade.getCode() + " (QPV " + String.format("%.2f", getQPV()) + ")" + " " + result + " credits earned: " + getCreditsEarned();
     }
 
-    }
+}
 
