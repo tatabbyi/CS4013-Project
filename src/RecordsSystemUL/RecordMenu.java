@@ -380,18 +380,7 @@ public class RecordMenu
                 System.out.println("Not recorded: " + e.getMessage());
             }
         }
-    }private void studentMenu(){
-        System.out.println("Student ID number:");
-        String id = in.nextLine();
-
-        Students s = students.findStudent(id);
-
-        if(s==null){
-            System.out.println("Invalid Student ID number");
-        }
-        else{
-            System.out.println("Your student number"+ s + "is found");
-        }
+    
     }
 
     //gets a student's results, or makes an empty set if they have none yet
