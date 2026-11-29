@@ -131,7 +131,7 @@ public class RecordMenu
     {
         System.out.println("Student ID: ");
         String id = in.nextLine();
-        Student s = students.findStudent(id);
+        Students s = students.findStudent(id);
 
         if(s == null)
         {
