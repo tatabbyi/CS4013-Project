@@ -37,7 +37,7 @@ public class StudentResults {
 
     //both end up here it makes the result and then adds it to the list
     private ModuleResult recordGrade(Module module, Grade grade, int year, int semester) {
-        ModuleResult result = new ModuleResult(module, grade, year, semester, false);
+        ModuleResult result = new ModuleResult(module, grade, year, semester,);
         results.add(result);
         return result;
     }
@@ -52,4 +52,28 @@ public class StudentResults {
         }
         return attempts;
     }
+     //all results ina semster 
+     public ArrayList<ModuleResult> getResultsForSemester(int year, int semester) {
+        ArrayList<ModuleResult> semesterResults = new ArrayList<>();
+        for (ModuleResult r : results) {
+            if (r.getYear() == year && r.getSemester() == semester) {
+                semesterResults.add(r);
+            }
+        }
+        return semesterResults;
+    }
+    //attempts for a specific module in a specific semester
+    public ModuleResult getBestResult (String moduleCode){
+        ModuleResult best = null;
+        for (ModuleResult r : getAttempts(moduleCode)){
+            Grade g = r.getGrade();
+            if (g.getCode().equals("EX")) {
+                return r; // EX is the best possible grade
+            }
+            if (g.hasQPV() && (best == null || g.getQPV() > best.getGrade().getQPV())) {
+            best = r;  //high qpv
+        }
+        return best;
+    }
+    
 }
