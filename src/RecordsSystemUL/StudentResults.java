@@ -75,9 +75,7 @@ public class StudentResults {
         }
         return best;
     }
-<<<<<<< Updated upstream
-    
-}
+
 //passed prreqs
 public boolean meetsprereqs(Module module){
     for (String prereq : module.getPrerequisites()){
@@ -113,7 +111,6 @@ public int getTotalCredits(){
     }
     return total;
 }
-}
-=======
+
  }
->>>>>>> Stashed changes
+
