@@ -16,7 +16,13 @@ public class Postgraduate extends Programme{
     @Override
     public boolean meetsRequirements(Students s)
     {
-        return false; //for now
+        if(s.getPreviousDegree().equals(requiredDegree))
+        {
+            return true;
+        }else
+        {
+            return false;
+        }
     }
     @Override
     public String toString()
