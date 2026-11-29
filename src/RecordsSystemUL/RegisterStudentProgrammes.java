@@ -1,19 +1,29 @@
 package RecordsSystemUL;
 
+import java.util.ArrayList;
+
 
 
 public class RegisterStudentProgrammes {
     
-    public String registerStudent(Students student, Programme programme){//registering students into a programme
+    public String registerStudent(Students student, Programme programme, ArrayList<Students> students){//registering students into a programme
 
         if(!programme.meetsRequirements(student)){
             return "Reigstration Failed, the requirements have not been met";
         }
 
-        if(programme.getIntake()<=0){ //checking if the programme has remaining places
+        int currentStudents = 0;
+        for(Students s: students){
+            if s(s.getProgramme() !=null && s.getProgramme().getName().equals(programme.getName())){
+                currentStudents++; //making sure student has a programme assigned.
+            }
+        }
+
+        if(currentStudents>=programme.getIntake()){ //checking if the programme has reached maximum intake
             return "Programme is full at the moment";
         }
-        programme.setIntake(programme.getIntake()-1); //accepted?
+
+        student.setProgramme(programme); //assigning student to programmme
         return "Student has successfully reigerested for this programme"; // student has successfully reigstered
 
     }
