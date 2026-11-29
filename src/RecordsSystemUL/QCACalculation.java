@@ -102,5 +102,9 @@ public class QCACalculation {
         }
         return qCSTotal;
    }
+   public double getFactor()
+   {
+    return factor;
+   }
 
 }

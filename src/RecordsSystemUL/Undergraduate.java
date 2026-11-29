@@ -15,7 +15,13 @@ public class Undergraduate extends Programme{
     @Override
     public boolean meetsRequirements(Students s)
     {
-        return false;//for now
+        if(s.getPoints() >= minPoints)
+        {
+            return true;
+        }else
+        { 
+            return false;
+        }
     }
     @Override
     public String toString()
