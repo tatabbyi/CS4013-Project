@@ -77,3 +77,39 @@ public class StudentResults {
     }
     
 }
+//passed prreqs
+public boolean meetsprereqs(Module module){
+    for (String prereq : module.getPrerequisites()){
+        ModuleResult best = getBestResult(prereq);
+        if (best == null || !best.getGrade().awardsCredits()) {
+            return false; // either no attempt or no credits earned
+        }
+    }
+    return true; // all prereqs met
+}
+
+//got credits for this module
+public boolean hasPassed(String moduleCode){
+    ModuleResult best = getBestResult(moduleCode);
+    return best != null && best.getGrade().awardsCredits();
+}
+
+
+
+//total credits 
+public int getTotalCredits(){
+    int total = 0;
+    ArrayList<String> countedModules = new ArrayList<>();
+    for (ModuleResult r : results) {
+        String moduleCode = r.getModule().getCode();
+        if (!counted.contains(modulecode)){
+            counted.add(moduleCode);
+            ModuleResult best = getBestResult(moduleCode);
+            if (best != mull){
+                total += best.getCreditsEarned();
+            }
+        }
+    }
+    return total;
+}
+}
