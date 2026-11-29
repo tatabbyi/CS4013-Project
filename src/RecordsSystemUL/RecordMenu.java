@@ -22,14 +22,29 @@ public class RecordMenu
 
     public void run() throws FileNotFoundException // menu then calls run, fileNOutfound.. for saveMethod currently , passes up the warning to main since main throws IOException
     {
+        System.out.println("Are you S)tudent F)aculty D)epartment");
+        String role = in.nextLine().toUpperCase();
+
+        String studentID = ""; //here so loop can use it
+        if(role.equals("S"))
+        {
+            System.out.println("Student ID: ");
+            studentID = in.nextLine();
+        }
         boolean more = true; 
 
         while(more)
         {
-            System.out.println("S)tudent P)rogramme M)odule R)egister RR)ecordresults Q)ca A)dminGrade T)ranscript PS)tatusprogression E)xit");
+            if(role.equals("S"))
+            {
+                System.out.println("T)ranscript Q)ca E)xit");
+            }else
+            {
+                System.out.println("S)tudent P)rogramme M)odule R)egister RR)ecordresults Q)ca A)dminGrade T)ranscript PS)tatusprogression E)xit");
+            }
             String command = in.nextLine().toUpperCase(); //read user input and turns into capitals
 
-            if(command.equals("P"))
+            if(command.equals("P") && !role.equals("S"))
             {
                 programmeMenu();
             }
@@ -44,10 +59,22 @@ public class RecordMenu
             }
             else if(command.equals("T"))
             {
-                transcriptMenu();
+                if(role.equals("S"))
+                {
+                    showTranscript(studentID);
+                }else
+                {
+                    transcriptMenu();
+                }
             }else if(command.equals("Q"))
             {
-                qcaMenu();
+                if(role.equals("S"))
+                {
+                    showQCA(studentID);
+                }else
+                {
+                    qcaMenu();
+                }
             }else if(command.equals("E"))
             {
                 programme.saveMethod();
@@ -129,10 +156,8 @@ public class RecordMenu
             programme.addProgramme(p);
         }
     }
-    private void transcriptMenu()
+    private void showTranscript(String id)
     {
-        System.out.println("Student ID: ");
-        String id = in.nextLine();
         Students s = students.findStudent(id);
 
         if(s == null)
@@ -144,10 +169,14 @@ public class RecordMenu
             t.print();
         }
     }
-    private void qcaMenu()
+    private void transcriptMenu()
     {
         System.out.println("Student ID: ");
         String id = in.nextLine();
+        showTranscript(id);
+    }
+    private void showQCA(String id)
+    {
         Students s = students.findStudent(id);
 
         if(s == null)
@@ -158,6 +187,7 @@ public class RecordMenu
             QCACalculation qca = new QCACalculation(s.getResults());
             System.out.println("Overall QCA: " + qca.getOverallQCA());
         }
+
     }  
     //module, record results, Admin Grade
     //M = view, add or edit modules
@@ -359,4 +389,10 @@ public class RecordMenu
         }
         return sr;
     }
-} 
+    private void qcaMenu()
+    {
+        System.out.println("Student ID: ");
+        String id = in.nextLine();
+        showQCA(id);
+    }      
+}
