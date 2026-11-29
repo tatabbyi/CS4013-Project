@@ -36,9 +36,8 @@ public class RecordMenu
 
     private void programmeMenu()
     {
-        System.out.println("V)iew all S)earch");
+        System.out.println("V)iew all S)earch A)dd");
         String command = in.nextLine().toUpperCase();
-
         if(command.equals("V"))
         {
             programme.viewAll();
@@ -46,7 +45,7 @@ public class RecordMenu
         else if(command.equals("S"))
         {
             System.out.println("Programme name; ");
-            String name = in.nextLine();// this everytime you want user input
+            String name = in.nextLine();// this everytime you want user input(change name & type)
                 
             Programme p = programme.findProgramme(name); //pass name into method
             if ( p == null)
@@ -74,6 +73,37 @@ public class RecordMenu
                     }
                 }
             }
+        }else if(command.equals("A"))
+        {
+            System.out.println("Name");
+            String name = in.nextLine();
+            System.out.println("Length");
+            int length = Integer.parseInt(in.nextLine());
+            System.out.println("Modules");
+            String modules = in.nextLine();
+            System.out.println("Intake");
+            int intake = Integer.parseInt(in.nextLine());
+            System.out.println("Co-Op 0, 1 or 2 (none ,2nd yr or 3rd yr)");
+            double coOp = Double.parseDouble(in.nextLine());
+            System.out.println("Level");
+            double level = Double.parseDouble(in.nextLine());
+            System.out.println("Type");
+            String type = in.nextLine();
+            System.out.println("Department");
+            String department = in.nextLine();
+            Programme p;
+            if(level >= 9)
+            {
+                System.out.println("Required Degree");
+                String requiredDegree = in.nextLine();
+                p = new Postgraduate(name, length, modules, intake, coOp, level, type, department, requiredDegree);
+            }else
+            {
+                System.out.println("Required Points");
+                int minPoints = Integer.parseInt(in.nextLine());
+                p = new Undergraduate(name, length, modules, intake, coOp, level, type, department, minPoints);
+            }
+            programme.addProgramme(p);
         }
     }
 }

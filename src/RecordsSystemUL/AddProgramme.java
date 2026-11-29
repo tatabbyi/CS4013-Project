@@ -4,7 +4,7 @@ import java.io.FileNotFoundException;
 import java.io.PrintWriter;
 import java.util.ArrayList;
 import java.util.Scanner;
-//currently this just gets programmes from csv
+//currently this just gets programmes from csv and saves back
 public class AddProgramme{
     private ArrayList<Programme> programme = new ArrayList<>(); //create arraylist to hold programmes
     private String filename = "src/Data/programme.csv";
@@ -55,5 +55,9 @@ public class AddProgramme{
         {
             System.out.println(n);
         }
+    }
+    public void addProgramme(Programme p)
+    {
+        programme.add(p);
     }
 }
