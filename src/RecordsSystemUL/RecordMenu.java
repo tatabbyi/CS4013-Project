@@ -40,18 +40,27 @@ public class RecordMenu
         {
             if(role.equals("S"))
             {
-                System.out.println("T)ranscript Q)ca E)xit");
+                System.out.println("T)ranscript Q)ca E)xit RD)epeatDecisions");
             }else if(role.equals("D"))
             {
-                System.out.println("S)tudent P)rogramme M)odule R)egister B)oard RR)ecordresults Q)ca A)dminGrade T)ranscript PS)tatusprogression E)xit");
+                System.out.println("S)tudent P)rogramme M)odule R)egister RD)epeatDecisions B)oard RR)ecordresults Q)ca A)dminGrade T)ranscript PS)tatusprogression E)xit");
             }else
             {
-                System.out.println("S)tudent P)rogramme M)odule R)egister RR)ecordresults Q)ca A)dminGrade T)ranscript PS)tatusprogression E)xit");
+                System.out.println("S)tudent P)rogramme M)odule R)egister RD)epeatDecisions RR)ecordresults Q)ca A)dminGrade T)ranscript PS)tatusprogression E)xit");
             }
             String command = in.nextLine().toUpperCase(); //read user input and turns into capitals
             if(command.equals("B") && role.equals("D"))
             {
                 examBoardMenu();
+            }else if(command.equals("RD"))
+            {
+                if(role.equals("S"))
+                {
+                    showRepeatDecisions(studentID);
+                }else
+                {
+                    repeatMenu();
+                }
             }
             else if(command.equals("P") && !role.equals("S"))
             {
@@ -443,5 +452,26 @@ public class RecordMenu
             }
         }
         System.out.println(belowStandard + " student(s) below the minimum standard");
+    }
+        private void showRepeatDecisions(String id)
+    {
+        Students s = students.findStudent(id);
+
+        if(s == null)
+        {
+            System.out.println("No student with that ID");
+        }else
+        {
+            System.out.println("Year: ");
+            int year = Integer.parseInt(in.nextLine());
+            RepeatDecisions rd = new RepeatDecisions(getResults(id).getAllResults());
+            System.out.print(rd.getDecision(year));
+        }
+    }
+    private void repeatMenu()
+    {
+        System.out.println("Student ID: ");
+        String id = in.nextLine();
+        showRepeatDecisions(id);
     }       
 }
