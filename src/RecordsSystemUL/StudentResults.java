@@ -75,6 +75,7 @@ public class StudentResults {
         }
         return best;
     }
+<<<<<<< Updated upstream
     
 }
 //passed prreqs
@@ -113,3 +114,6 @@ public int getTotalCredits(){
     return total;
 }
 }
+=======
+ }
+>>>>>>> Stashed changes

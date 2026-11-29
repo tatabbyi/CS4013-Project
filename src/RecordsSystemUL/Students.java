@@ -17,7 +17,7 @@ public class Students { //creating a class that will be used for later
     private String previousDegree;
 
     private ArrayList<ModuleResult> results;
-    
+
 
 
 
@@ -71,6 +71,9 @@ public class Students { //creating a class that will be used for later
 
     public Programme getProgramme(){
         return programme;
+    }
+    public void setProgramme(Programme programme){
+        this.programme = programme;
     }
     public Module getModule(){
         return module;

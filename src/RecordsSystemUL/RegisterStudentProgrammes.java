@@ -14,7 +14,7 @@ public class RegisterStudentProgrammes {
 
         int currentStudents = 0;
         for(Students s: students){
-            if s(s.getProgramme() !=null && s.getProgramme().getName().equals(programme.getName())){
+            if (s.getProgramme() !=null && s.getProgramme().getName().equals(programme.getName())){
                 currentStudents++; //making sure student has a programme assigned.
             }
         }
