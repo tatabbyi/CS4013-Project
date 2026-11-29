@@ -4,7 +4,7 @@ import java.util.ArrayList;
 
 
 public class IdentifyProgressStats {
-    public String identifyStatus(ArrayList<ModuleResult>results){ //trying to declare method
+    public String identifyStatus(ArrayList<ModuleResult>results, int year){ //trying to declare method
         // Checking students progression status + calculating credits earned
 
         if(results.isEmpty()){
@@ -16,8 +16,8 @@ public class IdentifyProgressStats {
 
             for(ModuleResult result:results){ //looping through all the results
 
-                if(result.getYear() == && result.getGrade().awardsCredits()){
-                    creditsEarned += result.getModule().getCredits();
+                if(result.getYear() == year && result.getGrade().awardsCredits()){
+                    creditsEarned += result.getModule().getCredits(); //only counting credits for the specified year
                 }
 
         }
@@ -25,11 +25,22 @@ public class IdentifyProgressStats {
         QCACalculation qcaCalc = new QCACalculation(results);
 
         double yearQCA = (qcaCalc.getSemesterQCA(year,1)+ qcaCalc.getSemesterQCA(year, 2))/2;
-        
+        if(creditsEarned >= 60 && yearQCA >= 2.0){
+            return "You are advancing on with the year (" + creditsEarned + "credits earned , QCA ="+ yearQCA + ")";
+
+        }
+        if (creditsEarned >=45){
+            return "Compensation is needed to pass ("+ creditsEarned + "credits earned, QCA =" + yearQCA + ")";
+
+        }
+        return "Repeat (" + creditsEarned + "credits earned QCA ="+ yearQCA +")";
+    
+    }
+}
+
+
+
 
 
             
-    }
     
-    
-
