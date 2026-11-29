@@ -16,20 +16,16 @@ public class IdentifyProgressStats {
 
             for(ModuleResult result:results){ //looping through all the results
 
-                if(result.getGrade().awardCredits()){ //if the grade earns credits, adding module credits
-                    Module module = result.getModule();
-                    creditsEarned += module.getCredits();
-                     }
-             }
-             if(creditsEarned >=60){
-                return "Progressing on ("+ creditsEarned + "credits earned)";    
-            }
-            if(creditsEarned >=45){
-                return "Compsenation is needed ("+ creditsEarned + "credits earned)";
+                if(result.getYear() == && result.getGrade().awardsCredits()){
+                    creditsEarned += result.getModule().getCredits();
+                }
 
-            }
-            return "Repeat (" + creditsEarned + "credits earned)";
         }
+        //QCA calculation for the year
+        QCACalculation qcaCalc = new QCACalculation(results);
+
+        double yearQCA = (qcaCalc.getSemesterQCA(year,1)+ qcaCalc.getSemesterQCA(year, 2))/2;
+        
 
 
             
