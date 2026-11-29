@@ -22,46 +22,57 @@ public class RecordMenu
             System.out.println("S)tudent P)rogramme M)odule R)egister RR)ecordresults Q)ca A)dminGrade T)ranscript PS)tatusprogression E)xit");
             String command = in.nextLine().toUpperCase(); //read user input and turns into capitals
 
-            //PROGRAMME MENU
             if(command.equals("P"))
-            { //later add functionality, like view edit delete back this is just for learning how to respond and call
-               System.out.println("Programme name; ");
-               String name = in.nextLine();// this everytime you want user input
+            {
+                programmeMenu();
+            }
+            else if(command.equals("E"))
+            {
+                programme.saveMethod();
+                more = false;
+            }
+        }
+    }
 
-               Programme p = programme.findProgramme(name); //pass name into method
-               if ( p == null)
-               {
-                    System.out.println("No programme with that name");
-               } else
-               {
-                    System.out.println(p); //prints programme only if name found
-                    System.out.println("E)dit V)iew");
-                    command = in.nextLine().toUpperCase();
+    private void programmeMenu()
+    {
+        System.out.println("V)iew all S)earch");
+        String command = in.nextLine().toUpperCase();
+
+        if(command.equals("V"))
+        {
+            programme.viewAll();
+        }
+        else if(command.equals("S"))
+        {
+            System.out.println("Programme name; ");
+            String name = in.nextLine();// this everytime you want user input
+                
+            Programme p = programme.findProgramme(name); //pass name into method
+            if ( p == null)
+            {
+                System.out.println("No programme with that name");
+            } else
+            {
+                System.out.println(p); //prints programme only if name found
+                System.out.println("E)dit");
+                command = in.nextLine().toUpperCase();
                     if(command.equals("E"))
                     {
                         System.out.println("I)ntake, R)equirements");
                         command = in.nextLine().toUpperCase();
-                        if(command.equals("I"))
-                        {
-                            System.out.println("Enter: ");
-                            int newIntake = Integer.parseInt(in.nextLine());
-                            p.setIntake(newIntake);
-                        } else if(command.equals("R"))
-                        {
-                            System.out.println("Enter: ");
-                            String newRequirement = in.nextLine();
-                            p.setRequirements(newRequirement);
-                        }
-                    } if(command.equals("V"))
+                    if(command.equals("I"))
                     {
-                        programme.viewAll();
+                        System.out.println("Enter: ");
+                        int newIntake = Integer.parseInt(in.nextLine());
+                        p.setIntake(newIntake);
+                    } else if(command.equals("R"))
+                    {
+                        System.out.println("Enter: ");
+                        String newRequirement = in.nextLine();
+                        p.setRequirements(newRequirement);
                     }
-               }
-            } 
-            else if (command.equals("E")) // when more is false run() ends , program closes            
-            {
-                programme.saveMethod(); // trying to call a method on an object , variable that holds addProgramme object then method, then argument
-                more = false;
+                }
             }
         }
     }
