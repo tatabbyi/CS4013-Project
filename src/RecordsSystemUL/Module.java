@@ -1,5 +1,6 @@
 package RecordsSystemUL;
 
+import java.util.ArrayList;
 public class Module {
     private String code; // e.g. "CS4013"
     private String name; // e.g. "Object Oriented Development"
@@ -16,14 +17,15 @@ public class Module {
             if (length <= 0) {
                 throw new IllegalArgumentException("Length must be at least 1 semester"); //semester 
             }
-        }
+        
         this.code = code;
         this.name = name;
         this.credits = credits;
         this.length = length;
         this.department = department;
         this.repeatOption = repeatOption;
-        this.prerequisites = new ArrayList<>();   // starts empty
+        this.prerequisites = new ArrayList<>();   // starts empty4
+     }
 
         //getters 
         public String getCode() { return code; }
@@ -32,6 +34,16 @@ public class Module {
         public int getLength() { return length; }
         public String getDepartment() { return department; }
         public boolean getRepeatOption() { return repeatOption; }
+
+        //setters for menu
+        public void setName(String name) { this.name = name; }
+        public void setDepartment(String department) { this.department = department; }
+        public void setCredits(int credits) {
+            if (credits <= 0) {
+                throw new IllegalArgumentException("Credits must be greater than 0");
+            }
+            this.credits = credits;
+        }
 
         //prerequisites
         public void addPrerequisite(String moduleCode) {
@@ -45,7 +57,16 @@ public class Module {
         }
 
         public boolean hasPrerequisites() {
-            return !prerequisites.isEmpty(); //returns true when theres nothing in the list
+            return !prerequisites.isEmpty(); //returns true when at least one prerq
+        }
+
+        //csv
+        public String toCsv() {
+            String line = code + "," + name + "," + credits + "," + length + "," + department + "," + repeatOption;
+            if (hasPrerequisites()) {
+                line += "," + String.join(";", prerequisites); //join the prereqs with semicolons
+            }
+            return line;
         }
 
         //toString method (overrides the one in Object)
@@ -53,4 +74,4 @@ public class Module {
         public String toString() {
             return code + "," + name + "," + credits + "," + length + "," + department + "," + repeatOption;
         }
-    } 
+}
