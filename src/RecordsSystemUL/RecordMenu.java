@@ -1,5 +1,7 @@
 package RecordsSystemUL;
 import java.io.FileNotFoundException;
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Scanner;
 
@@ -98,6 +100,9 @@ public class RecordMenu
                 programme.saveMethod();
                 modules.saveMethod();
                 more = false;
+            }else
+            {
+                System.out.println("Not an option");
             }
         }
     }
@@ -131,31 +136,48 @@ public class RecordMenu
                     if(command.equals("I"))
                     {
                         System.out.println("Enter: ");
-                        int newIntake = Integer.parseInt(in.nextLine());
-                        p.setIntake(newIntake);
+                                                try
+                        {
+                            int newIntake = Integer.parseInt(in.nextLine());
+                            p.setIntake(newIntake);
+                        }
+                        catch (NumberFormatException e)
+                        {
+                            System.out.println("Please enter a whole number");
+                        }
                     } else if(command.equals("R"))
                     {
                         System.out.println("Enter: ");
                         String newRequirement = in.nextLine();
-                        p.setRequirements(newRequirement);
+                                                try
+                        {
+                            p.setRequirements(newRequirement);
+                        }
+                        catch (NumberFormatException e)
+                        {
+                            System.out.println("Undergraduate requirements must be a number of points");
+                        }
                     }
                 }
             }
-        }else if(command.equals("A"))
-        {
+            }else if(command.equals("A"))
+            {
+            try
+            {
             System.out.println("Name");
             String name = in.nextLine();
             System.out.println("Length");
             int length = Integer.parseInt(in.nextLine());
-            System.out.println("Modules");
-            String modules = in.nextLine();
+            System.out.println("Module codes (separated by ;)");
+            String moduleText = in.nextLine();
+            ArrayList<String> moduleCodes = new ArrayList<>(Arrays.asList(moduleText.split(";")));
             System.out.println("Intake");
             int intake = Integer.parseInt(in.nextLine());
             System.out.println("Co-Op 0, 1 or 2 (none ,2nd yr or 3rd yr)");
             double coOp = Double.parseDouble(in.nextLine());
             System.out.println("Level");
             double level = Double.parseDouble(in.nextLine());
-            System.out.println("Type");
+            System.out.println("Type (taught or research)");
             String type = in.nextLine();
             System.out.println("Department");
             String department = in.nextLine();
@@ -164,14 +186,19 @@ public class RecordMenu
             {
                 System.out.println("Required Degree");
                 String requiredDegree = in.nextLine();
-                p = new Postgraduate(name, length, modules, intake, coOp, level, type, department, requiredDegree);
+                p = new Postgraduate(name, length, moduleCodes, intake, coOp, level, type, department, requiredDegree);
             }else
             {
                 System.out.println("Required Points");
                 int minPoints = Integer.parseInt(in.nextLine());
-                p = new Undergraduate(name, length, modules, intake, coOp, level, type, department, minPoints);
+                p = new Undergraduate(name, length, moduleCodes, intake, coOp, level, type, department, minPoints);
             }
             programme.addProgramme(p);
+            }
+            catch (NumberFormatException e)
+            {
+                System.out.println("That needed a number - programme not added");
+            }
         }
     }
     private void showTranscript(String id)
@@ -205,7 +232,16 @@ public class RecordMenu
             QCACalculation qca = new QCACalculation(getResults(id).getAllResults());
             System.out.printf("Overall QCA: %.2f%n", qca.getOverallQCA());
             System.out.println("Year: ");
-            int year = Integer.parseInt(in.nextLine());
+            int year;
+            try
+            {
+                year = Integer.parseInt(in.nextLine());
+            }
+            catch (NumberFormatException e)
+            {
+                System.out.println("Please enter a year like 2025");
+                return;
+            }
             System.out.printf("Year %d QCA: %.2f%n", year, qca.getYearQCA(year));
             System.out.printf("Sem 1 %d QCA: %.2f%n", year, qca.getSemesterQCA(year, 1));
             System.out.printf("Sem 2 %d QCA: %.2f%n", year, qca.getSemesterQCA(year, 2));
@@ -424,8 +460,16 @@ public class RecordMenu
         System.out.println("Programme name: ");
         String programmeName = in.nextLine();
         System.out.println("Year: ");
-        int year = Integer.parseInt(in.nextLine());
-
+        int year;
+        try
+        {
+            year = Integer.parseInt(in.nextLine());
+        }
+        catch (NumberFormatException e)
+        {
+            System.out.println("Please enter a year like 2025");
+            return;
+        }
         int belowStandard = 0;                                  
         System.out.println("Exam board: " + programmeName + " " + year);
 
@@ -463,7 +507,16 @@ public class RecordMenu
         }else
         {
             System.out.println("Year: ");
-            int year = Integer.parseInt(in.nextLine());
+            int year;
+            try
+            {
+                year = Integer.parseInt(in.nextLine());
+            }
+            catch (NumberFormatException e)
+            {
+                System.out.println("Please enter a year like 2025");
+                return;
+            }
             RepeatDecisions rd = new RepeatDecisions(getResults(id).getAllResults());
             System.out.print(rd.getDecision(year));
         }

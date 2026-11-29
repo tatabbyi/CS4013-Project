@@ -59,7 +59,7 @@ public class GenerateTranscript
                 {
                     if(r.getYear() == year && r.getSemester() == sem)
                     {
-                        System.out.println("Module code: " + r.getModule().getCode() + " Grade: " + r.getGrade() + " Module credits: " + r.getModule().getCredits());
+                        System.out.println("Module code: " + r.getModule().getCode() + " Grade: " + r.getGrade().getCode() + " Module credits: " + r.getModule().getCredits());
                     }
                 }
                 System.out.println("AH: " + qca.getSemesterAH(year, sem) + " Credit hours: " + qca.getSemesterCreditHrs(year, sem) + " Factor: " + qca.getFactor() + " QCS: " + qca.getSemesterQCS(year, sem) + " Semester QCA: " + qca.getSemesterQCA(year, sem));

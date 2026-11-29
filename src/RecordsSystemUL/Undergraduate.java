@@ -1,8 +1,10 @@
 package RecordsSystemUL;
 
+import java.util.ArrayList;
+
 public class Undergraduate extends Programme{
     private int minPoints;
-    public Undergraduate(String newName, int newLength, String newModules, int newIntake, double newCoOp, double newLevel, String newType, String newDepartment, int newMinPoints)
+    public Undergraduate(String newName, int newLength, ArrayList<String> newModules, int newIntake, double newCoOp, double newLevel, String newType, String newDepartment, int newMinPoints)
     {
         super(newName, newLength, newModules, newIntake, newCoOp, newLevel, newType, newDepartment);
         minPoints = newMinPoints;

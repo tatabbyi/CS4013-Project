@@ -1,16 +1,16 @@
 package RecordsSystemUL;
-
+import java.util.ArrayList;
 public abstract class Programme {
     private String name;
     private int length;
-    private String modules; //compliacted needs to come from Modules getModules(), not sure how this will store
+    private ArrayList<String> modules; 
     private int intake;
     private double coOp; //thinking 1 = none 2 = 2nd yr 3 = 3rd tear
     private double level;
-    private String type; //full time part time?
+    private String type; //taught research
     private String department;
 
-    public Programme(String newName, int newLength, String newModules, int newIntake, double newCoOp, double newLevel, String newType, String newDepartment)
+    public Programme(String newName, int newLength, ArrayList<String> newModules, int newIntake, double newCoOp, double newLevel, String newType, String newDepartment)
     {
         name = newName;
         length = newLength;
@@ -30,7 +30,7 @@ public abstract class Programme {
     {
         return length;
     }
-    public String getModules()
+    public ArrayList<String> getModules()
     {
         return modules;
     }
@@ -66,7 +66,7 @@ public abstract class Programme {
     @Override
     public String toString()
     {
-        return name + "," + length  + "," + modules + "," + intake + "," + coOp + "," + level + "," + type + "," + department;
+        return name + "," + length  + "," + String.join(";", modules) + "," + intake + "," + coOp + "," + level + "," + type + "," + department;
     } 
 
 }

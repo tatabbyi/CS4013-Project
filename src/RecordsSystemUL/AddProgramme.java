@@ -3,6 +3,7 @@ import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.PrintWriter;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Scanner;
 //currently this just gets programmes from csv and saves back
 public class AddProgramme{
@@ -16,12 +17,13 @@ public class AddProgramme{
             String line = input.nextLine();
             String[] parts =   line.split(",");
             Programme p ;
+            ArrayList<String> moduleCodes = new ArrayList<>(Arrays.asList(parts[2].split(";")));
             if(Double.parseDouble(parts[5]) >= 9)
             {
-                p = new Postgraduate(parts[0], Integer.parseInt(parts[1]), parts[2], Integer.parseInt(parts[3]), Double.parseDouble(parts[4]), Double.parseDouble(parts[5]), parts[6], parts[7], parts[8]);
+                p = new Postgraduate(parts[0], Integer.parseInt(parts[1]), moduleCodes, Integer.parseInt(parts[3]), Double.parseDouble(parts[4]), Double.parseDouble(parts[5]), parts[6], parts[7], parts[8]);
             }else
             {
-                p = new Undergraduate(parts[0], Integer.parseInt(parts[1]), parts[2], Integer.parseInt(parts[3]), Double.parseDouble(parts[4]), Double.parseDouble(parts[5]), parts[6], parts[7], Integer.parseInt(parts[8]));
+                p = new Undergraduate(parts[0], Integer.parseInt(parts[1]), moduleCodes, Integer.parseInt(parts[3]), Double.parseDouble(parts[4]), Double.parseDouble(parts[5]), parts[6], parts[7], Integer.parseInt(parts[8]));
             }
             programme.add(p);
         }
