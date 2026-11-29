@@ -25,6 +25,14 @@ public class Module {
         this.repeatOption = repeatOption;
         this.prerequisites = new ArrayList<>();   // starts empty
 
+        //getters 
+        public String getCode() { return code; }
+        public String getName() { return name; }
+        public int getCredits() { return credits; }
+        public int getLength() { return length; }
+        public String getDepartment() { return department; }
+        public boolean getRepeatOption() { return repeatOption; }
+
         //prerequisites
         public void addPrerequisite(String moduleCode) {
             if (!prerequisites.contains(moduleCode)) { //only add if not already on the list
