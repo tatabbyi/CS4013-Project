@@ -41,13 +41,19 @@ public class RecordMenu
             if(role.equals("S"))
             {
                 System.out.println("T)ranscript Q)ca E)xit");
+            }else if(role.equals("D"))
+            {
+                System.out.println("S)tudent P)rogramme M)odule R)egister B)oard RR)ecordresults Q)ca A)dminGrade T)ranscript PS)tatusprogression E)xit");
             }else
             {
                 System.out.println("S)tudent P)rogramme M)odule R)egister RR)ecordresults Q)ca A)dminGrade T)ranscript PS)tatusprogression E)xit");
             }
             String command = in.nextLine().toUpperCase(); //read user input and turns into capitals
-
-            if(command.equals("P") && !role.equals("S"))
+            if(command.equals("B") && role.equals("D"))
+            {
+                examBoardMenu();
+            }
+            else if(command.equals("P") && !role.equals("S"))
             {
                 programmeMenu();
             }
@@ -69,9 +75,15 @@ public class RecordMenu
                 {
                     transcriptMenu();
                 }
-            }else if(command.equals("Q"))
-            {
-                qcaMenu();
+                }else if(command.equals("Q"))
+                {
+                    if(role.equals("S"))
+                    {
+                        showQCA(studentID);
+                    }else
+                    {
+                        qcaMenu();
+                    }
             }else if(command.equals("E"))
             {
                 programme.saveMethod();
@@ -397,5 +409,39 @@ public class RecordMenu
         System.out.println("Student ID: ");
         String id = in.nextLine();
         showQCA(id);
-    }      
+    }
+    private void examBoardMenu()
+    {
+        System.out.println("Programme name: ");
+        String programmeName = in.nextLine();
+        System.out.println("Year: ");
+        int year = Integer.parseInt(in.nextLine());
+
+        int belowStandard = 0;                                  
+        System.out.println("Exam board: " + programmeName + " " + year);
+
+        for(Students s : students.getAllStudents())// placeholder
+        {
+            if(s.getProgramme() != null && s.getProgramme().getName().equals(programmeName))
+            {
+                QCACalculation qca = new QCACalculation(getResults(s.getID()).getAllResults());
+
+                if(qca.getSemesterAH(year, 1) + qca.getSemesterAH(year, 2) == 0)
+                {
+                    System.out.println(s.getID() + "  " + s.getFirstName() + " " + s.getSurName() + "  no results for " + year);
+                }
+                else
+                {
+                    double yearQCA = qca.getYearQCA(year);
+                    System.out.printf("%s  %s %s  QCA: %.2f%n", s.getID(), s.getFirstName(), s.getSurName(), yearQCA);
+                    if(yearQCA < 2.0)
+                    {
+                        System.out.println("Below minimum");
+                        belowStandard++; 
+                    }
+                }
+            }
+        }
+        System.out.println(belowStandard + " student(s) below the minimum standard");
+    }       
 }
