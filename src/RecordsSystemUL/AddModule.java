@@ -7,7 +7,7 @@ import java.io.PrintWriter;
 public class AddModule {
     private ArrayList<Module> modules = new ArrayList<>(); //create arraylist to hold modules
     private String filename = "src/Data/modules.csv";
-    //code,name,credits,length,department,repeatOption,linkInOption,prerequisites
+    //code,name,credits,length,department,repeatOption,prerequisites
     //prerequisites are split with ;  e.g. CS4013;CS4141
 
     //adding to array list , go through csv file to make each module
@@ -22,10 +22,10 @@ public class AddModule {
             }
             String[] parts = line.split(",");
             Module m = new Module(parts[0], parts[1], Integer.parseInt(parts[2]), Integer.parseInt(parts[3]),
-                    parts[4], Boolean.parseBoolean(parts[5]), Boolean.parseBoolean(parts[6]));
-            if (parts.length > 7) //prereqs
+                    parts[4], Boolean.parseBoolean(parts[5]));
+            if (parts.length > 6) //prereqs
             {
-                String[] prereqs = parts[7].split(";");
+                String[] prereqs = parts[6].split(";");
                 for (String p : prereqs)
                 {
                     m.addPrerequisite(p.trim());
@@ -46,6 +46,9 @@ public class AddModule {
         }
         return null;
     }
+    public ArrayList <Module> getAllModules(){ // adding for menu //every module, listing them
+        return modules
+    }
     //write every module back to the csv, one line each
     public void saveMethod(String filename) throws FileNotFoundException
     {
@@ -55,6 +58,9 @@ public class AddModule {
             output.println(m.toCsv()); //written as one line, in the same format readData reads
         }
         output.close(); //close so it saves
+    }
+    public void saveMethod() throws FileNotFoundException{ //added menu E (exit) 
+        saveMethod(filename);
     }
     //same as above but uses the default file
     public void readData() throws FileNotFoundException {
