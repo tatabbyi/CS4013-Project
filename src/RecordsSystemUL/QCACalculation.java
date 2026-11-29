@@ -1,6 +1,12 @@
 package RecordsSystemUL;
 import java.util.ArrayList;
 
+/**
+ * Works out QCA from a student's results, following the UL Handbook of Academic
+ * Regulations 2026/27 (3.3.1): QCA = total QCS / (attempted hours - non-quality hours),
+ * and QCS = QPV x credits. Grades with no QPV (P, N, EX, I and so on) are left out.
+ * We use a factor of 1.0 for every semester and leave out residual QCA.
+ */
 public class QCACalculation {
     /*
     QCS: Quality Credit Score: Quality Point Value * credits  *  factor
@@ -13,13 +19,16 @@ public class QCACalculation {
     Residual QCA: A calculation of your potential QCA following annual repeats. See Student Handbook for full details.
     **/
    private ArrayList<ModuleResult> results;
-   private static final double factor = 1.0;
+   private static final double factor = 1.0; //same for every semester
    //private double rQCA; LEAVING OUT FOR NOW
 
    public QCACalculation(ArrayList<ModuleResult> newResult)
    {
         this.results = newResult;
    }
+   /**
+    * Cumulative QCA over every module. Returns 0.0 if nothing is graded yet.
+    */
    public double getOverallQCA()
    {
         double qCSTotal = 0;
@@ -41,6 +50,9 @@ public class QCACalculation {
         return (qCSTotal/hrsTotal);
 
    }
+   /**
+    * QCA for one semester (1 = autumn, 2 = spring).
+    */
    public double getSemesterQCA(int year, int semester)
    {
         double qCSTotal = 0;
@@ -61,6 +73,10 @@ public class QCACalculation {
         }
         return (qCSTotal/hrsTotal);
    }
+   /**
+    * QCA for a whole year. Not in the handbook, added because the spec asks for it.
+    * Adds up both semesters instead of averaging the two semester QCAs.
+    */
       public double getYearQCA(int year)
    {
         double qCSTotal = 0;
@@ -81,6 +97,9 @@ public class QCACalculation {
         }
         return (qCSTotal/hrsTotal);
    }
+   /**
+    * Attempted hours for a semester, including modules with admin grades.
+    */
    public double getSemesterAH(int year, int semester)
    {
         double hrsTotal = 0;
@@ -95,6 +114,9 @@ public class QCACalculation {
         }
         return hrsTotal;
    }
+   /**
+    * Credits actually earned in a semester.
+    */
    public double getSemesterCreditHrs(int year, int semester)
    {
         double hrsTotal = 0;
@@ -108,6 +130,9 @@ public class QCACalculation {
         }
         return hrsTotal;
    }
+   /**
+    * Total QCS for a semester, for the transcript.
+    */
    public double getSemesterQCS(int year, int semester)
    {
         double qCSTotal = 0;

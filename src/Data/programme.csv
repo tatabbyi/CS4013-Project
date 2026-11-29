@@ -1,2 +1,6 @@
-LM121 Computer Science,4,CS2489,200,3,8,taught,Science & Engineering,430
-Edge Computing,1,CE4051,25,0,9,taught,Science & Engineering,8
+LM121 Computer Science Common Entry,4,CS4012;CS4141;CS4221;ET4011;MS4111;CS4043,200,2,8,taught,Science & Engineering,362
+LM174 Artificial Intelligence and Machine Learning,4,CS4141;CS4221;CS4171;CS4182;CS4222;CS4242,60,2,8,taught,Computer Science & Information Systems,456
+LM097 Mathematics and Computer Science (Education),4,EN4041;CS4101;CS4141;MS4111;CS4222;CS4013,40,0,8,taught,Education,433
+LM116 Engineering Common Entry,4,MA4001;PH4331;CH4701;EE4011;EE4001;ME4001,250,2,8,taught,Science & Engineering,531
+MSc Software Engineering,1,CS6081;CS6451;CS5707;CS5741;CS5709;CS6501,40,0,9,taught,Science & Engineering,8
+MSc Artificial Intelligence and Machine Learning,1,CE4051;CS6271;EE6041;CS4096;CE6021;CE6012,40,0,9,taught,Science & Engineering,8

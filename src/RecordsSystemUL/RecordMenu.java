@@ -25,7 +25,11 @@ public class RecordMenu
         students.readData("src/Data/studentfiles.csv");
     }
 
-    public void run() throws FileNotFoundException // menu then calls run, fileNOutfound.. for saveMethod currently , passes up the warning to main since main throws IOException
+    /**
+     * Main menu. Asks if you're a student, faculty or department first. Students only
+     * see their own transcript, QCA and repeat decisions. Saves everything on exit.
+     */
+    public void run() throws FileNotFoundException
     {
         System.out.println("Are you S)tudent F)aculty D)epartment");
         String role = in.nextLine().toUpperCase();
@@ -107,6 +111,9 @@ public class RecordMenu
         }
     }
 
+    /**
+     * View all programmes, search for one and edit it, or add a new one.
+     */
     private void programmeMenu()
     {
         System.out.println("V)iew all S)earch A)dd");
@@ -118,9 +125,9 @@ public class RecordMenu
         else if(command.equals("S"))
         {
             System.out.println("Programme name; ");
-            String name = in.nextLine();// this everytime you want user input(change name & type)
+            String name = in.nextLine();
            
-            Programme p = programme.findProgramme(name); //pass name into method
+            Programme p = programme.findProgramme(name); //null if there's no match
             if ( p == null)
             {
                 System.out.println("No programme with that name");
@@ -201,6 +208,9 @@ public class RecordMenu
             }
         }
     }
+    /**
+     * Prints one student's transcript.
+     */
     private void showTranscript(String id)
     {
         Students s = students.findStudent(id);
@@ -214,12 +224,18 @@ public class RecordMenu
             t.print();
         }
     }
+    /**
+     * Staff version, asks for any student ID.
+     */
     private void transcriptMenu()
     {
         System.out.println("Student ID: ");
         String id = in.nextLine();
         showTranscript(id);
     }
+    /**
+     * Shows a student's overall QCA, then the year and semester QCAs for a year.
+     */
     private void showQCA(String id)
     {
         Students s = students.findStudent(id);
@@ -449,12 +465,20 @@ public class RecordMenu
         }
         return sr;
     }
+    /**
+     * Staff version, asks for any student ID.
+     */
     private void qcaMenu()
     {
         System.out.println("Student ID: ");
         String id = in.nextLine();
         showQCA(id);
     }
+    /**
+     * Department exam board. Lists the students on a programme and flags anyone with
+     * a year QCA under 2.00. The UL handbook (1.5.3) uses the cumulative QCA and full
+     * credits, we simplified it to the year QCA.
+     */
     private void examBoardMenu()
     {
         System.out.println("Programme name: ");
@@ -473,7 +497,7 @@ public class RecordMenu
         int belowStandard = 0;                                  
         System.out.println("Exam board: " + programmeName + " " + year);
 
-        for(Students s : students.getAllStudents())// placeholder
+        for(Students s : students.getAllStudents()) //getAllStudents() still to be added to AddStudents
         {
             if(s.getProgramme() != null && s.getProgramme().getName().equals(programmeName))
             {
@@ -497,6 +521,9 @@ public class RecordMenu
         }
         System.out.println(belowStandard + " student(s) below the minimum standard");
     }
+    /**
+     * Shows a student's repeat decisions for a year.
+     */
         private void showRepeatDecisions(String id)
     {
         Students s = students.findStudent(id);
@@ -521,6 +548,9 @@ public class RecordMenu
             System.out.print(rd.getDecision(year));
         }
     }
+    /**
+     * Staff version, asks for any student ID.
+     */
     private void repeatMenu()
     {
         System.out.println("Student ID: ");

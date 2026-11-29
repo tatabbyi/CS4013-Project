@@ -1,5 +1,8 @@
 package RecordsSystemUL;
 import java.io.IOException;
+/**
+ * Starts the records system.
+ */
 public class RecordSystemMain
 {
     public static void main(String[] args)

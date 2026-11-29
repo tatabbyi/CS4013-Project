@@ -5,11 +5,16 @@ import java.io.PrintWriter;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Scanner;
-//currently this just gets programmes from csv and saves back
+/**
+ * Keeps the list of programmes and reads/saves programme.csv.
+ * Columns: name, length, modules (split by ;), intake, co-op, level, type, department, requirement.
+ */
 public class AddProgramme{
-    private ArrayList<Programme> programme = new ArrayList<>(); //create arraylist to hold programmes
+    private ArrayList<Programme> programme = new ArrayList<>(); //every programme from the file
     private String filename = "src/Data/programme.csv";
-    //adding to array list , go through csv file to make programme
+    /**
+     * Reads programme.csv. Level 9 and up makes a Postgraduate, anything else an Undergraduate.
+     */
     public void readData() throws FileNotFoundException {
         Scanner input = new Scanner(new File(filename));
         while (input.hasNextLine())
@@ -30,7 +35,9 @@ public class AddProgramme{
         input.close();
     }
 
-    //megan 
+    /**
+     * Finds a programme by name, or null if there isn't one. Written by Megan.
+     */
     public Programme findProgramme(String programmeNames) {
         for(Programme p: programme)
         {
@@ -42,10 +49,13 @@ public class AddProgramme{
         return null;
     }
 
+    /**
+     * Writes every programme back to programme.csv. Called on exit.
+     */
     public void saveMethod() throws FileNotFoundException
     {
         PrintWriter output = new PrintWriter(new File(filename)); //open file to write to
-        for(Programme n : programme) //each item
+        for(Programme n : programme) //each programme
         {
             output.println(n);//written as one line
         }
@@ -58,6 +68,9 @@ public class AddProgramme{
             System.out.println(n);
         }
     }
+    /**
+     * Adds a programme to the list. It gets saved to the file on exit.
+     */
     public void addProgramme(Programme p)
     {
         programme.add(p);

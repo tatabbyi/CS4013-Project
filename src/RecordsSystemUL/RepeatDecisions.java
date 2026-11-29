@@ -1,12 +1,20 @@
 package RecordsSystemUL;
 import java.util.ArrayList;
 
+/**
+ * Additional feature: works out which failed modules a student has to repeat in a year.
+ * A fail is F or NG. D1 isn't counted because it still gets credits. Modules that
+ * can't be repeated (UL handbook 4.2.1) are listed as "cannot be repeated".
+ */
 public class RepeatDecisions {
     private ArrayList<ModuleResult> results;
     public RepeatDecisions(ArrayList<ModuleResult> newResults)
     {
         results = newResults;
     }
+    /**
+     * The F and NG results for one year.
+     */
     public ArrayList<ModuleResult> getFailedModules(int year)
     {
         ArrayList<ModuleResult> failed = new ArrayList<>();
@@ -19,6 +27,9 @@ public class RepeatDecisions {
         }
         return failed;
     }
+    /**
+     * One line per failed module, or "No repeats needed".
+     */
     public String getDecision(int year)
     {
         ArrayList<ModuleResult> g = getFailedModules(year);

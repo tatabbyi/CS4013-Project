@@ -2,6 +2,10 @@ package RecordsSystemUL;
 import java.time.LocalDate;
 import java.util.ArrayList;
 
+/**
+ * Prints a student's transcript: their details, each semester's modules and
+ * totals, then the overall QCA. The numbers come from QCACalculation.
+ */
 public class GenerateTranscript
 {
     private Students student;
@@ -12,6 +16,9 @@ public class GenerateTranscript
         student = newStudent;
         results = newResults;
     }
+    /**
+     * Prints the transcript. Semesters with no modules are skipped.
+     */
     public void print()
     {
         System.out.println("University Of Limerick");
@@ -23,7 +30,7 @@ public class GenerateTranscript
         System.out.println(student.getAddress());
         System.out.println(student.getProgramme().getName());
 
-        //sem
+        //semester section
         if(results.isEmpty())
         {
             System.out.println("NO RESULTS");
@@ -32,7 +39,7 @@ public class GenerateTranscript
 
         QCACalculation qca = new QCACalculation(results);
 
-        //first finding 1st yr and last
+        //find the first and last year
         int firstYear = results.get(0).getYear();
         int lastYear = firstYear;
         for(ModuleResult r : results)
@@ -46,7 +53,7 @@ public class GenerateTranscript
                 lastYear = r.getYear();
             } 
         }
-        //go through year by year
+        //each year, then each semester in it
         for (int year = firstYear; year <= lastYear; year++)
         {
             for(int sem = 1; sem <= 2; sem++)
