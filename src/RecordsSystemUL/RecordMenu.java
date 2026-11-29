@@ -9,6 +9,7 @@ public class RecordMenu
     private AddProgramme programme;
     private AddModule modules;
     private HashMap<String, StudentResults> results;
+    private AddStudents students;
 
     public RecordMenu() throws FileNotFoundException //main creates menu , filenotfound for readData
     {
@@ -18,6 +19,8 @@ public class RecordMenu
         modules = new AddModule();
         modules.readData();
         results = ResultsLoader.load ("src/Data/results.csv",modules);
+        students = new AddStudents();
+        students.readData("src/Data/studentfiles.csv");
     }
 
     public void run() throws FileNotFoundException // menu then calls run, fileNOutfound.. for saveMethod currently , passes up the warning to main since main throws IOException
@@ -68,13 +71,7 @@ public class RecordMenu
                 }
             }else if(command.equals("Q"))
             {
-                if(role.equals("S"))
-                {
-                    showQCA(studentID);
-                }else
-                {
-                    qcaMenu();
-                }
+                qcaMenu();
             }else if(command.equals("E"))
             {
                 programme.saveMethod();
@@ -377,6 +374,18 @@ public class RecordMenu
             catch (IllegalArgumentException e) {
                 System.out.println("Not recorded: " + e.getMessage());
             }
+        }
+    }private void studentMenu(){
+        System.out.println("Student ID number:");
+        String id = in.nextLine();
+
+        Students s = students.findStudent(id);
+
+        if(s==null){
+            System.out.println("Invalid Student ID number");
+        }
+        else{
+            System.out.println("Your student number"+ s + "is found");
         }
     }
 

@@ -45,6 +45,13 @@ public class AddStudents {
 
         input.close();
     }
+    public Students findStudent(String id){ //searching for student ID
+        for(Students s: students){ //loop
+            if(s.getID().equals(id)){ //checking if ID matches the ID entered
+                return s;
+            }
+        } return null;
+    }
 
 
     public void addStudents(Scanner input, AddProgramme programmes, AddModule modules) throws IOException { 
