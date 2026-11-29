@@ -3,7 +3,7 @@ package RecordsSystemUL;
 //this will record the results of a module (AGGREGATION/CONPOSITION) and will have a module and a grade (polymorphism)
 public class ModuleResult {
     private Module module;
-    private Grade grade; //can be a LetterGrade or an AdminGrade (polymorphism) (both need to beadded later)
+    private Grade grade; //can be a LetterGrade or an AdminGrade (polymorphism)
     private int year; //academic year e.g. 2025
     private int semester; //1 = Autumn, 2 = Spring
     
@@ -35,7 +35,7 @@ public class ModuleResult {
             }
             return 0;
         }
-        //this will get QPV when added into lettergrade (not added yet will change once i add it)
+        //this will get QPV from lettergrade
          public double getQPV() {
         if (grade.hasQPV()) {
             return grade.getQPV();
