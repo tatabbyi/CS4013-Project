@@ -34,6 +34,7 @@ public class Students { //creating a class that will be used for later
 
         this.programme = programme; //calling the method programme
         this.module = module;
+        this.results = new ArrayList<>();
         
 
 
@@ -72,6 +73,9 @@ public class Students { //creating a class that will be used for later
     }
     public Module getModule(){
         return module;
+    }
+    public ArrayList<ModuleResult>getResults(){
+        return results;
     }
    
 
