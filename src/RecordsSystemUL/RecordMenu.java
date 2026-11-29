@@ -22,6 +22,7 @@ public class RecordMenu
             System.out.println("S)tudent P)rogramme M)odule R)egister RR)ecordresults Q)ca A)dminGrade T)ranscript PS)tatusprogression E)xit");
             String command = in.nextLine().toUpperCase(); //read user input and turns into capitals
 
+            //PROGRAMME MENU
             if(command.equals("P"))
             { //later add functionality, like view edit delete back this is just for learning how to respond and call
                System.out.println("Programme name; ");
@@ -34,7 +35,7 @@ public class RecordMenu
                } else
                {
                     System.out.println(p); //prints programme only if name found
-                    System.out.println("E)dit");
+                    System.out.println("E)dit V)iew");
                     command = in.nextLine().toUpperCase();
                     if(command.equals("E"))
                     {
@@ -51,6 +52,9 @@ public class RecordMenu
                             String newRequirement = in.nextLine();
                             p.setRequirements(newRequirement);
                         }
+                    } if(command.equals("V"))
+                    {
+                        programme.viewAll();
                     }
                }
             } 

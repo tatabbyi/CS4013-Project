@@ -49,5 +49,11 @@ public class AddProgramme{
         }
         output.close(); //close so it saves
     }
-
+    public void viewAll() throws FileNotFoundException
+    {
+        for(Programme n : programme)
+        {
+            System.out.println(n);
+        }
+    }
 }

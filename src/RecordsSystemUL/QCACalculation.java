@@ -61,4 +61,58 @@ public class QCACalculation {
         }
         return (qCSTotal/hrsTotal);
    }
+   public double getSemesterAH(int year, int semester)
+   {
+        double hrsTotal = 0;
+
+        for(ModuleResult r : results)
+        {
+            if(r.getYear() == year && r.getSemester() == semester)
+            {
+                int credits = r.getModule().getCredits();
+                hrsTotal = hrsTotal + credits * factor;
+            }
+        }
+        return hrsTotal;
+   }
+   public double getSemesterCreditHrs(int year, int semester)
+   {
+        double qCSTotal = 0;
+        double hrsTotal = 0;
+
+        for(ModuleResult r : results)
+        {
+            if(r.getYear() == year && r.getSemester() == semester)
+            {
+                int credits = r.getModule().getCredits();
+                hrsTotal = hrsTotal + r.getCreditsEarned() * factor;
+            }
+        }
+        if(hrsTotal == 0)
+        {
+            return 0.0;
+        }
+        return hrsTotal;
+   }
+   public double getSemesterQCS(int year, int semester)
+   {
+        double qCSTotal = 0;
+        double hrsTotal = 0;
+
+        for(ModuleResult r : results)
+        {
+            if(r.getYear() == year && r.getSemester() == semester && r.getGrade().hasQPV())
+            {
+                int credits = r.getModule().getCredits();
+                qCSTotal = qCSTotal + r.getQPV() * credits * factor;
+                hrsTotal = hrsTotal + credits * factor;
+            }
+        }
+        if(hrsTotal == 0)
+        {
+            return 0.0;
+        }
+        return qCSTotal;
+   }
+
 }
