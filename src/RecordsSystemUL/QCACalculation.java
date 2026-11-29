@@ -77,27 +77,20 @@ public class QCACalculation {
    }
    public double getSemesterCreditHrs(int year, int semester)
    {
-        double qCSTotal = 0;
         double hrsTotal = 0;
 
         for(ModuleResult r : results)
         {
             if(r.getYear() == year && r.getSemester() == semester)
             {
-                int credits = r.getModule().getCredits();
                 hrsTotal = hrsTotal + r.getCreditsEarned() * factor;
             }
-        }
-        if(hrsTotal == 0)
-        {
-            return 0.0;
         }
         return hrsTotal;
    }
    public double getSemesterQCS(int year, int semester)
    {
         double qCSTotal = 0;
-        double hrsTotal = 0;
 
         for(ModuleResult r : results)
         {
@@ -105,12 +98,7 @@ public class QCACalculation {
             {
                 int credits = r.getModule().getCredits();
                 qCSTotal = qCSTotal + r.getQPV() * credits * factor;
-                hrsTotal = hrsTotal + credits * factor;
             }
-        }
-        if(hrsTotal == 0)
-        {
-            return 0.0;
         }
         return qCSTotal;
    }
