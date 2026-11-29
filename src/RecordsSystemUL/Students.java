@@ -17,6 +17,7 @@ public class Students { //creating a class that will be used for later
     private String previousDegree;
 
     private ArrayList<ModuleResult> results;
+    
 
 
 

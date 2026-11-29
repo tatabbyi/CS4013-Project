@@ -8,7 +8,7 @@ public class AdminGrade extends Grade{
     
 
     public AdminGrade(String code) {
-    super,(code.toUpperCase(), "");
+    super(code.toUpperCase(), "");
     int index = -1;
     for (int i = 0; i < CODES.length; i++) {
         if (CODES[i].equals(this.code)) {
@@ -28,12 +28,12 @@ public class AdminGrade extends Grade{
     }
 
     @Override
-    public boolean getQPV() {
+    public double getQPV() {
         return 0.0; // admin grades are never in the QCA
     }
 
     @Override
-    public boolean hasQpv() {
+    public boolean hasQPV() {
         return false; // admin grades are never in the QCA
     }
 
