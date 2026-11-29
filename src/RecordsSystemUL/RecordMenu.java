@@ -1,6 +1,7 @@
 package RecordsSystemUL;
 import java.io.FileNotFoundException;
 import java.util.Scanner;
+
 public class RecordMenu
 {
     private Scanner in;
@@ -25,8 +26,13 @@ public class RecordMenu
             if(command.equals("P"))
             {
                 programmeMenu();
-            }
-            else if(command.equals("E"))
+            }else if(command.equals("T"))
+            {
+                transcriptMenu();
+            }else if(command.equals("Q"))
+            {
+                qcaMenu();
+            }else if(command.equals("E"))
             {
                 programme.saveMethod();
                 more = false;
@@ -46,7 +52,7 @@ public class RecordMenu
         {
             System.out.println("Programme name; ");
             String name = in.nextLine();// this everytime you want user input(change name & type)
-                
+           
             Programme p = programme.findProgramme(name); //pass name into method
             if ( p == null)
             {
@@ -106,4 +112,34 @@ public class RecordMenu
             programme.addProgramme(p);
         }
     }
+    private void transcriptMenu()
+    {
+        System.out.println("Student ID: ");
+        String id = in.nextLine();
+        Students s = students.findStudent(id);
+
+        if(s == null)
+        {
+            System.out.println("No student with that ID");
+        }else
+        {
+            GenerateTranscript t = new GenerateTranscript(s, s.getResults());
+            t.print();
+        }
+    }
+    private void qcaMenu()
+    {
+        System.out.println("Student ID: ");
+        String id = in.nextLine();
+        Student s = students.findStudent(id);
+
+        if(s == null)
+        {
+            System.out.println("No student with that ID");
+        }else
+        {
+            QCACalculation qca = new QCACalculation(s.getResults());
+            System.out.println("Overall QCA: " + qca.getOverallQCA());
+        }
+    }       
 }
