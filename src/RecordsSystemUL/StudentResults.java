@@ -34,4 +34,22 @@ public class StudentResults {
     public ModuleResult recordAdminGrade(Module module, String code, int year, int semester) {
         return recordGrade(module, new AdminGrade(code), year, semester);
     }
+
+    //both end up here it makes the result and then adds it to the list
+    private ModuleResult recordGrade(Module module, Grade grade, int year, int semester) {
+        ModuleResult result = new ModuleResult(module, grade, year, semester, false);
+        results.add(result);
+        return result;
+    }
+
+    //looking things up evert attempt this student has made at one module
+    public ArrayList<ModuleResult> getAttempts(String moduleCode) {
+        ArrayList<ModuleResult> attempts = new ArrayList<>();
+        for (ModuleResult r : results) {
+            if (r.getModule().getCode().equalsIgnoreCase(moduleCode)) {
+                attempts.add(r);
+            }
+        }
+        return attempts;
+    }
 }
