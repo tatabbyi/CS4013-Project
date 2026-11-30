@@ -4,11 +4,17 @@ import java.io.FileNotFoundException;
 import java.io.PrintWriter;
 import java.util.ArrayList;
 import java.util.Scanner;
+/**
+ * This holds every module in the system and loads them from modules.csv.
+ * It can find a module by its code, list all modules, add new modules
+ * (skipping any code that already exists) and save them back to the csv.
+ * AddModule
+ */
 public class AddModule {
     private ArrayList<Module> modules = new ArrayList<>(); //create arraylist to hold modules
     private String filename = "src/Data/modules.csv";
     //code,name,credits,length,department,repeatOption,prerequisites
-    //prerequisites are split with ;  e.g. CS4013;CS4141
+    //prerequisites are split with ;  e.g. CS4013:CS4141
 
     //adding to array list , go through csv file to make each module
     public void readData(String filename) throws FileNotFoundException {

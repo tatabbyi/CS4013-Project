@@ -1,6 +1,10 @@
 package RecordsSystemUL;
-//admin grades
-//No QPV, so they are never counted in the QCA
+/**
+ * This represents an administrative grade such as EX, R, RE, X, Y, W or I.
+ * Admin grades have no QPV, so they are never counted in the QCA.
+ * Only an exemption (EX) awards credits, and an incomplete (I) must still be cleared.
+ * AdminGrade
+ */
 
 public class AdminGrade extends Grade{
     private static final String[] CODES = {"EX", "R", "RE", "X", "Y", "W", "I"};

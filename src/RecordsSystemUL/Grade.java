@@ -1,7 +1,14 @@
 package RecordsSystemUL;
 
 public class Grade {
-    //abstact class for grades, with subclasses LetterGrade and AdminGrade (will be added after)
+    /**
+ * This is the abstract parent class for every grade a student can receive.
+ * A grade is always either a LetterGrade (A1 to NG) or an AdminGrade (EX, R, RE, X, Y, W, I),
+ * so a plain Grade can never be created.
+ * Each subclass must say whether it awards credits, whether it has a QPV, what its QPV is
+ * and whether it is deficient.
+ * Grade
+ */
     
     protected String code;          // e.g. "B2" or "F"
     protected String description;   // feedback

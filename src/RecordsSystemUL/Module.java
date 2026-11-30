@@ -1,6 +1,13 @@
 package RecordsSystemUL;
 
 import java.util.ArrayList;
+/**
+ * This stores a single module, including its code, name, credits, length,
+ * department, whether it can be repeated and its prerequisite modules.
+ * Credits and length must be greater than 0, and a module can be written
+ * as one line for modules.csv.
+ * Module
+ */
 public class Module {
     private String code; // e.g. "CS4013"
     private String name; // e.g. "Object Oriented Development"

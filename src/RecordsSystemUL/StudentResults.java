@@ -1,7 +1,13 @@
 package RecordsSystemUL;
 
 import java.util.ArrayList;
-//record module results + record admin grade
+/**
+ * This holds all of one student's module results and is used to record
+ * new letter grades and admin grades.
+ * It finds the attempt that counts for each module, checks prerequisites
+ * and works out the student's total credits.
+ * StudentResults
+ *///record module results + record admin grade
 
 //holds for one students module results 
 public class StudentResults {

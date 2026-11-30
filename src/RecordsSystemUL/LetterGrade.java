@@ -1,5 +1,11 @@
 package RecordsSystemUL;
-//records module results, with qpv that ive taken from UL handbook
+/**
+ * This represents a letter grade from A1 to NG, using the QPV values
+ * taken from the UL Handbook.
+ * A grade can be made from its letter or from a percentage mark.
+ * Grades from A1 to D1 award credits, while F and NG are deficient.
+ * LetterGrade
+ */
 public class LetterGrade extends Grade {
     //parallel arrays LETTERS goes with QPVS and NAMES
     private static final String[] LETTERS = {"A1", "A2", "B1", "B2", "B3", "C1", "C2", "C3", "D1", "F", "NG"};

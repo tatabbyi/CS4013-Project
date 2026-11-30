@@ -1,6 +1,6 @@
-CS4013, Object Oriented Development,6,1,Science & Engineering,true,CS4141
-CS4141, Introduction to Programming,6,1,Science & Engineering,true,
-CS4416, Database Systems ,6,1,Science & Engineering,true,CS4141:CS4013
-CS4023, Operating Systems,6,1,Science & Engineering,true,CS4141:CS4013
-MA4402, Discrete Mathematics,6,2,Science & Engineering,true,
-CS4004 , Software Engineering,6,2,Science & Engineering,true,CS4013:CS4141:MA4402
+CS4013,Object Oriented Development,6,1,Science & Engineering,true,CS4141
+CS4141,Introduction to Programming,6,1,Science & Engineering,true,
+CS4416,Database Systems ,6,1,Science & Engineering,true,CS4141:CS4013
+CS4023,Operating Systems,6,1,Science & Engineering,true,CS4141:CS4013
+MA4402,Discrete Mathematics,6,2,Science & Engineering,true,
+CS4004,Software Engineering,6,2,Science & Engineering,true,CS4013:CS4141:MA4402
