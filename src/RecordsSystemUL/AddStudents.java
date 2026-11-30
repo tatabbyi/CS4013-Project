@@ -57,6 +57,10 @@ public class AddStudents {
         } return null;
     }
 
+    public ArrayList<Students> getAllStudents(){
+        return students;
+    }
+
 
     public void addStudents(Scanner input, AddProgramme programmes, AddModule modules) throws IOException { 
         
