@@ -34,8 +34,8 @@ public class AddStudents {
             String line = input.nextLine();
             String[] parts = line.split(",");
 
-            if(parts.length <10){
-                continue;
+            if(parts.length <11){
+                continue; //validation check
             }
 
             Programme programme2 = programme.findProgramme(parts[9]);
@@ -113,7 +113,7 @@ public class AddStudents {
         }
 
         Students student = new Students(firstName, surName, dob, address,phone,id ,status,points,previousDegree,programme,module); //creating new student object
-        students.add(student);
+        students.add(student); //Creating Objects + storing them
 
         FileWriter writer = new FileWriter(filename,true); //opening the csv file for appending
 

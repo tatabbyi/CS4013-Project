@@ -2,7 +2,13 @@ package RecordsSystemUL;
 
 import java.util.ArrayList;
 
-
+/**
+ * This helps to identify a student's progression status based on
+ * the credits they've earned and their yearly QCA results.
+ * This method takes into account if the student can progress, requires compensation
+ * or must repeat the academic year.
+ * IdentifyProgressStats
+ */
 public class IdentifyProgressStats {
     public String identifyStatus(ArrayList<ModuleResult>results, int year){ //trying to declare method
         // Checking students progression status + calculating credits earned
