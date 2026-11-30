@@ -20,7 +20,7 @@ public class RecordMenu
         programme.readData();
         modules = new AddModule();
         modules.readData();
-        results = ResultsLoader.load ("src/Data/result.csv",modules);
+        results = ResultsLoader.load("src/Data/result.csv", modules);
         students = new AddStudents();
         students.readData("src/Data/studentfiles.csv");
     }
