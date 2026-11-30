@@ -25,7 +25,7 @@ public class AddStudents {
         programme.readData();
 
         AddModule module = new AddModule();
-        module.readData("src/Data/studentfiles.csv");
+        module.readData("src/Data/modules.csv");
 
         
 
@@ -121,7 +121,7 @@ public class AddStudents {
 
         FileWriter writer = new FileWriter(filename,true); //opening the csv file for appending
 
-        writer.write(firstName + "," + surName + ","+ dob + "," + address + "," + phone + "," + id + "," + status + ","+ points + ","+ previousDegree + "," + programme.getName() + "," + module.getName() + "\n");
+        writer.write(firstName + "," + surName + ","+ dob + "," + address + "," + phone + "," + id + "," + status + ","+ points + ","+ previousDegree + "," + programme.getName() + "," + module.getCode() + "\n");
 
         writer.close(); 
 

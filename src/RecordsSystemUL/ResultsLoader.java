@@ -1,6 +1,7 @@
 package RecordsSystemUL;
 import java.io.File;
 import java.io.FileNotFoundException;
+import java.io.PrintWriter;
 import java.util.HashMap;
 import java.util.Scanner;
 
@@ -69,5 +70,20 @@ public class ResultsLoader
         }
         input.close();
         return results;
+    }
+        /**
+     * Writes every result back to result.csv, one per line, in the same order load() reads them.
+     */
+    public static void save(String filename, HashMap<String, StudentResults> results) throws FileNotFoundException
+    {
+        PrintWriter output = new PrintWriter(new File(filename));
+        for (StudentResults sr : results.values())
+        {
+            for (ModuleResult r : sr.getAllResults())
+            {
+                output.println(sr.getStudentId() + "," + r.getModule().getCode() + "," + r.getGrade().getCode() + "," + r.getYear() + "," + r.getSemester());
+            }
+        }
+        output.close();
     }
 }

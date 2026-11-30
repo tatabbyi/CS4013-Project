@@ -87,6 +87,14 @@ numbers are sample data.
 - `RecordMenu` is the command line interface. It creates one of each list (programmes, modules,
   students, results) so everything shares the same data.
 
+### UML class diagram
+
+![UML class diagram](docs/uml.drawio.png)
+
+### CRC cards
+
+![CRC cards](docs/crc-cards.drawio.png)
+
 ## Assumptions
 
 QCA, transcripts and programmes:

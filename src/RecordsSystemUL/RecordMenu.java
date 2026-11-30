@@ -1,5 +1,6 @@
 package RecordsSystemUL;
 import java.io.FileNotFoundException;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
@@ -99,10 +100,54 @@ public class RecordMenu
                     {
                         qcaMenu();
                     }
+                        }else if(command.equals("S") && !role.equals("S"))
+            {
+                try
+                {
+                    students.addStudents(in, programme, modules);
+                }
+                catch (IOException e)
+                {
+                    System.out.println("Could not save the student: " + e.getMessage());
+                }
+                catch (NumberFormatException e)
+                {
+                    System.out.println("Points must be a number - student not added");
+                }
+            }else if(command.equals("R") && !role.equals("S"))
+            {
+                System.out.println("Student ID: ");
+                Students s = students.findStudent(in.nextLine());
+                System.out.println("Programme name: ");
+                Programme p = programme.findProgramme(in.nextLine());
+                if(s == null || p == null)
+                {
+                    System.out.println("Student or programme not found");
+                }else
+                {
+                    RegisterStudentProgrammes register = new RegisterStudentProgrammes();
+                    System.out.println(register.registerStudent(s, p, students.getAllStudents()));
+                }
+            }else if(command.equals("PS") && !role.equals("S"))
+            {
+                System.out.println("Student ID: ");
+                String id = in.nextLine();
+                System.out.println("Year: ");
+                try
+                {
+                    int year = Integer.parseInt(in.nextLine());
+                    IdentifyProgressStats progress = new IdentifyProgressStats();
+                    System.out.println(progress.identifyStatus(getResults(id).getAllResults(), year));
+                }
+                catch (NumberFormatException e)
+                {
+                    System.out.println("Please enter a year like 2025");
+                }
             }else if(command.equals("E"))
             {
                 programme.saveMethod();
                 modules.saveMethod();
+                ResultsLoader.save("src/Data/result.csv", results);
                 more = false;
             }else
             {
