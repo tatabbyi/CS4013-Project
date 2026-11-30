@@ -23,7 +23,7 @@ public class Grade {
     //quality point value (0.0 if none)
     public abstract double getQPV();
 
-    public abstract boolean isDeficient():
+    public abstract boolean isDeficient();
 
   @Override 
   public String toString() {

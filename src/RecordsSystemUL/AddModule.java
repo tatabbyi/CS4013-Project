@@ -1,9 +1,9 @@
 package RecordsSystemUL;
 import java.io.File;
 import java.io.FileNotFoundException;
+import java.io.PrintWriter;
 import java.util.ArrayList;
 import java.util.Scanner;
-import java.io.PrintWriter;
 public class AddModule {
     private ArrayList<Module> modules = new ArrayList<>(); //create arraylist to hold modules
     private String filename = "src/Data/modules.csv";
@@ -47,7 +47,7 @@ public class AddModule {
         return null;
     }
     public ArrayList <Module> getAllModules(){ // adding for menu //every module, listing them
-        return modules
+        return modules;
     }
     //write every module back to the csv, one line each
     public void saveMethod(String filename) throws FileNotFoundException
