@@ -1,6 +1,6 @@
 package RecordsSystemUL;
 
-public class Grade {
+public abstract class Grade {
     /**
  * This is the abstract parent class for every grade a student can receive.
  * A grade is always either a LetterGrade (A1 to NG) or an AdminGrade (EX, R, RE, X, Y, W, I),

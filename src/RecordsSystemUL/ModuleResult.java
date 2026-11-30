@@ -1,6 +1,12 @@
 package RecordsSystemUL;
 
-//this will record the results of a module (AGGREGATION/CONPOSITION) and will have a module and a grade (polymorphism)
+/**
+ * This records one attempt by a student at a module in a given year and semester.
+ * It has a module and a grade (aggregation), and the grade can be either
+ * a LetterGrade or an AdminGrade (polymorphism).
+ * It works out the credits earned and the QPV for that attempt.
+ * ModuleResult
+ */
 public class ModuleResult {
     private Module module;
     private Grade grade; //can be a LetterGrade or an AdminGrade (polymorphism)
