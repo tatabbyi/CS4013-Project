@@ -69,12 +69,12 @@ public class GenerateTranscript
                         System.out.println("Module code: " + r.getModule().getCode() + " Grade: " + r.getGrade().getCode() + " Module credits: " + r.getModule().getCredits());
                     }
                 }
-                System.out.println("AH: " + qca.getSemesterAH(year, sem) + " Credit hours: " + qca.getSemesterCreditHrs(year, sem) + " Factor: " + qca.getFactor() + " QCS: " + qca.getSemesterQCS(year, sem) + " Semester QCA: " + qca.getSemesterQCA(year, sem));
+                System.out.printf("AH: %.2f Credit hours: %.2f Factor: %.2f QCS: %.2f Semester QCA: %.2f%n", qca.getSemesterAH(year, sem), qca.getSemesterCreditHrs(year, sem), qca.getFactor(), qca.getSemesterQCS(year, sem), qca.getSemesterQCA(year, sem));
             }
         }
     }
     System.out.println();
-    System.out.println("Overall QCA: " + qca.getOverallQCA());
+    System.out.printf("Overall QCA: %.2f%n", qca.getOverallQCA());
     } 
 }
 

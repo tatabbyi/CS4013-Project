@@ -25,10 +25,16 @@ public class Postgraduate extends Programme{
     @Override
     public boolean meetsRequirements(Students s)
     {
+    try
+    {
         if(Integer.parseInt(s.getPreviousDegree()) >= Integer.parseInt(requiredDegree))
         {
             return true;
         }else
+        {
+            return false;
+        }
+        }catch (NumberFormatException e) //no degree level, like "None"
         {
             return false;
         }
