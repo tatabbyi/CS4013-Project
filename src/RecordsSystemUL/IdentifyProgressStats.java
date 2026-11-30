@@ -22,7 +22,7 @@ public class IdentifyProgressStats {
 
         }
         //QCA calculation for the year
-        QCACalculation qcaCalc = new QCACalculation(results);
+        QCACalculation qcaCalc =  new QCACalculation(results);
 
         double yearQCA = (qcaCalc.getSemesterQCA(year,1)+ qcaCalc.getSemesterQCA(year, 2))/2;
         if(creditsEarned >= 60 && yearQCA >= 2.0){

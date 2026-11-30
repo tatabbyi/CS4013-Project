@@ -62,6 +62,9 @@ public class Students { //creating a class that will be used for later
      public String getStatus(){
         return status;
     }
+    public void setStatus(String status){
+        this.status = status;
+    }
     public int getPoints(){
         return points;
     }

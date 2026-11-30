@@ -22,7 +22,7 @@ public class AddStudents {
         programme.readData();
 
         AddModule module = new AddModule();
-        module.readData("src/Data/studentfiles.csv");
+        module.readData("src/Data/modules.csv");
 
         
 
@@ -35,10 +35,11 @@ public class AddStudents {
                 continue;
             }
 
-            Programme programme2 = programme.findProgramme(parts[4]);
-            Module module2 = module.findModule(parts[5]);
+            Programme programme2 = programme.findProgramme(parts[9]);
+            Module module2 = module.findModule(parts[10]);
 
             Students s = new Students(parts[0],parts[1],parts[2],parts[3],parts [4],parts[5],parts[6],Integer.parseInt(parts[7]),parts[8],programme2,module2); //integer parse is for the points 
+            
 
             students.add(s);
         }
@@ -77,6 +78,11 @@ public class AddStudents {
         System.out.println("Enter your student ID:");
         String id = input.nextLine();
 
+        String status = "Current";
+
+        System.out.println("Enter CAO points:");
+        int points = Integer.parseInt(input.nextLine());
+
         System.out.println("Enter your programme choices");
         String programmeNames = input.nextLine();
 
@@ -107,7 +113,7 @@ public class AddStudents {
 
         FileWriter writer = new FileWriter(filename,true); //opening the csv file for appending
 
-        writer.write(firstName + "," + surName + ","+ dob + "," + address + "," + programme.getName() + "," + module.getName() + "\n");
+        writer.write(firstName + "," + surName + ","+ dob + "," + address + "," + phone + "," + id + "," + status + ","+ points + ","+ previousDegree + "," + programme.getName() + "," + module.getName() + "\n");
 
         writer.close(); 
 

@@ -9,6 +9,7 @@ public class RegisterStudentProgrammes {
     public String registerStudent(Students student, Programme programme, ArrayList<Students> students){//registering students into a programme
 
         if(!programme.meetsRequirements(student)){
+            student.setStatus("Registration Failed");
             return "Reigstration Failed, the requirements have not been met";
         }
 
@@ -24,6 +25,8 @@ public class RegisterStudentProgrammes {
         }
 
         student.setProgramme(programme); //assigning student to programmme
+
+        student.setStatus("Current");
         return "Student has successfully reigerested for this programme"; // student has successfully reigstered
 
     }
