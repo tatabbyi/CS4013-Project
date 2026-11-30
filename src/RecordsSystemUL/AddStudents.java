@@ -7,10 +7,13 @@ import java.io.IOException; //input output execution
 import java.util.ArrayList;
 import java.util.Scanner;
 
+/** This is going to manage the student records within the system.
+ * This class is used for reading student data from a CSV file, adding new students and storing student objects in an ArrayList.
+ */
 public class AddStudents {
 
         
-        ArrayList<Students> students = new ArrayList<>(); // creating an arraylist to store students
+        private ArrayList<Students> students = new ArrayList<>(); // creating an arraylist to store students
         
         String filename = "src/Data/studentfiles.csv"; //location of the file
 
@@ -31,7 +34,7 @@ public class AddStudents {
             String line = input.nextLine();
             String[] parts = line.split(",");
 
-            if(parts.length <11){
+            if(parts.length <10){
                 continue;
             }
 
@@ -110,6 +113,7 @@ public class AddStudents {
         }
 
         Students student = new Students(firstName, surName, dob, address,phone,id ,status,points,previousDegree,programme,module); //creating new student object
+        students.add(student);
 
         FileWriter writer = new FileWriter(filename,true); //opening the csv file for appending
 
