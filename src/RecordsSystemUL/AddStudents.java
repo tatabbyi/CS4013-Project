@@ -25,14 +25,14 @@ public class AddStudents {
         programme.readData();
 
         AddModule module = new AddModule();
-        module.readData("src/Data/modules.csv");
+        module.readData("src/Data/studentfiles.csv");
 
         
 
      
         while(input.hasNextLine()){ //these lines of code will read one csv file one row at a time
             String line = input.nextLine();
-            String[] parts = line.split(",");
+            String[] parts = line.split("[,\t]");
 
             if(parts.length <11){
                 continue; //validation check
